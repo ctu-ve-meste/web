@@ -24,6 +24,7 @@
   nazev: JAPA Sport
   url: https://www.japasport.cz
   poradi: 5
+  logo: ./loga/japa-sport.svg
 - id: cafe-lu
   nazev: Café Lu
   url: https://www.dvorekkorek.cz/korek
