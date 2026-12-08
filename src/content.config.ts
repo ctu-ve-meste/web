@@ -180,7 +180,7 @@ const media = defineCollection({
 
 const stranky = defineCollection({
   loader: md('./src/content/stranky'),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     /** Velká čísla (úvod, Přidejte se, Pro média). */
@@ -197,8 +197,11 @@ const stranky = defineCollection({
           text: z.string(),
           cena: z.string().optional(),
           kde: z.string().optional(),
-          stav: z.enum(['v-prodeji', 'pripravujeme', 'na-akcich']),
-        }),
+          /** Bez stavu se štítek nezobrazí (např. dokud tým nerozhodne, kde se to prodává). */
+          stav: z.enum(['v-prodeji', 'pripravujeme', 'na-akcich']).optional(),
+          foto: image().optional(),
+          fotoAlt: z.string().optional(),
+        }).refine((p) => !p.foto || !!p.fotoAlt, { message: 'K fotce předmětu doplňte fotoAlt (popis pro nevidomé).', path: ['fotoAlt'] }),
       )
       .default([]),
   }),

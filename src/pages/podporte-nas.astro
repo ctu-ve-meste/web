@@ -3,6 +3,8 @@ import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TextPanel from '../components/TextPanel.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import { Image } from 'astro:assets';
+import poukazkaFoto from '../assets/fotky/merch/2026-merch-poukazka.webp';
 import { config } from '../config';
 import { url } from '../lib/url';
 import QrPlatba from '../components/QrPlatba.astro';
@@ -39,7 +41,8 @@ const stav = { 'v-prodeji': 'V prodeji', pripravujeme: 'Připravujeme', 'na-akci
     <ul class="grid-cards" role="list">
       {s.data.polozky.map((p) => (
         <li class="card predmet">
-          <p class="label label--accent">{stav[p.stav]}</p>
+          {p.foto && <Image src={p.foto} alt={p.fotoAlt ?? ''} widths={[400, 800]} sizes="(min-width: 64rem) 30vw, 100vw" class="predmet__foto" />}
+          {p.stav && <p class="label label--accent">{stav[p.stav]}</p>}
           <h3>{p.nazev}</h3>
           <p>{p.text}</p>
           {(p.cena || p.kde) && <p class="predmet__kde"><strong>{p.cena}</strong>{p.cena && p.kde && ' · '}{p.kde}</p>}
@@ -53,6 +56,7 @@ const stav = { 'v-prodeji': 'V prodeji', pripravujeme: 'Připravujeme', 'na-akci
       <p class="label">poukázka</p>
       <p class="poukazka__text">Dvě hodiny nerušeného čtení jsou vaše<span class="dot" aria-hidden="true">.</span></p>
     </div>
+    <Image src={poukazkaFoto} alt="Černá festivalová poukázka na 2 hodiny nerušeného čtení" widths={[600, 1000]} sizes="(min-width: 40rem) 36rem, 100vw" class="poukazka__foto" />
   </section>
 </BaseLayout>
 
@@ -62,6 +66,8 @@ const stav = { 'v-prodeji': 'V prodeji', pripravujeme: 'Připravujeme', 'na-akci
   .small { font-size: var(--fs-small); }
   .cta { display: flex; flex-wrap: wrap; gap: var(--space-3); }
   .predmet h3 { margin-bottom: var(--space-2); }
+  .predmet__foto { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-card); margin-bottom: var(--space-3); }
+  .poukazka__foto { display: block; max-width: 36rem; width: 100%; height: auto; border-radius: var(--radius-card); margin-top: var(--space-5); }
   .predmet__kde { margin: 0; }
   .poukazka {
     border: 2px dashed var(--accent);
