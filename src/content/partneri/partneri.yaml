@@ -24,6 +24,7 @@
   nazev: JAPA Sport
   url: https://www.japasport.cz
   poradi: 5
+  logo: ./loga/japa-sport.svg
 - id: cafe-lu
   nazev: Café Lu
   url: https://www.dvorekkorek.cz/korek
@@ -32,10 +33,12 @@
   nazev: Půjčovna dodávek MORAVIARENT
   url: https://www.moraviarent.cz
   poradi: 7
+  logo: ./loga/moraviarent.png
 - id: vceli-obchudek
   nazev: Včelí obchůdek
   url: https://www.vceliobchudek.cz
   poradi: 8
+  logo: ./loga/vceli-obchudek.png
 - id: morava-press
   nazev: tiskárna Morava Press
   url: https://www.moravapress.cz
