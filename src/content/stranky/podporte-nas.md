@@ -25,12 +25,13 @@ polozky:
   - nazev: Lehátka „čtu“
     stav: na-akcich
     text: "Lehátka používáme nejčastěji v tzv. „čti-out“ zónách. A taky doprovázejí většinu našich akcí v rámci festivalu."
-  # TODO: Placka a šňůrka – doplnit stav (v prodeji / připravujeme / na akcích), cenu a kde je koupit.
   - nazev: Placka čtu
+    stav: neprodava-se
     foto: ../../assets/fotky/merch/2026-merch-placka.webp
     fotoAlt: Bílá placka s černým nápisem čtu
     text: "Placka s naším logem."
   - nazev: Šňůrka na krk
+    stav: neprodava-se
     foto: ../../assets/fotky/merch/2026-merch-snurka.webp
     fotoAlt: Černá šňůrka na krk s bílým logem čtu a štětinkovým vzorem
     text: "Šňůrka na krk s logem čtu."

@@ -11,7 +11,7 @@ import QrPlatba from '../components/QrPlatba.astro';
 import Kopirovat from '../components/Kopirovat.astro';
 const s = (await getEntry('stranky', 'podporte-nas'))!;
 const { Content } = await render(s);
-const stav = { 'v-prodeji': 'V prodeji', pripravujeme: 'Připravujeme', 'na-akcich': 'Potkáte na akcích' } as const;
+const stav = { 'v-prodeji': 'V prodeji', pripravujeme: 'Připravujeme', 'na-akcich': 'Potkáte na akcích', 'neprodava-se': 'Zatím se neprodává' } as const;
 ---
 <BaseLayout title={s.data.title} description={s.data.description}>
   <section class="container section">

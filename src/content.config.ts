@@ -197,8 +197,8 @@ const stranky = defineCollection({
           text: z.string(),
           cena: z.string().optional(),
           kde: z.string().optional(),
-          /** Bez stavu se štítek nezobrazí (např. dokud tým nerozhodne, kde se to prodává). */
-          stav: z.enum(['v-prodeji', 'pripravujeme', 'na-akcich']).optional(),
+          /** Bez stavu se štítek nezobrazí. */
+          stav: z.enum(['v-prodeji', 'pripravujeme', 'na-akcich', 'neprodava-se']).optional(),
           foto: image().optional(),
           fotoAlt: z.string().optional(),
         }).refine((p) => !p.foto || !!p.fotoAlt, { message: 'K fotce předmětu doplňte fotoAlt (popis pro nevidomé).', path: ['fotoAlt'] }),
