@@ -1,6 +1,7 @@
 cislo: 4
 rok: 2027
-# od / do: TODO: termín 4. ročníku doplní tým
+od: 2027-09-02
+do: 2027-09-05
 barva: "#FFE95A"   # vzorkováno z pitche 2027 a loga se štítkem ročníku
 nazevBarvy: žlutá
 mesta: [frydek-mistek]
