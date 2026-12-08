@@ -120,4 +120,14 @@ const mesta = (await getCollection('mesta'))
   .filtr label:has(input:checked) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .filtr label:has(input:focus-visible) { outline: var(--focus); outline-offset: 3px; }
   .grid { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+  /* Mobil: kompaktní karty (malá fotka vlevo, text vpravo), ať není sloupec dlouhý */
+  @media (max-width: 36rem) {
+    .grid { gap: var(--space-3); }
+    .grid :global(.event-card) { flex-direction: row; align-items: stretch; height: auto; }
+    .grid :global(.event-card__img),
+    .grid :global(.event-card__placeholder) { width: 7.5rem; flex: none; aspect-ratio: 1 / 1; height: auto; border-bottom: 0; align-self: stretch; }
+    .grid :global(.event-card__ph-logo) { width: 60%; }
+    .grid :global(.event-card__body) { padding: var(--space-3); min-width: 0; }
+    .grid :global(.event-card__title) { font-size: 1.05rem; }
+  }
 </style>
