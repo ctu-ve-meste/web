@@ -13,6 +13,5 @@ Věci, které z kontroly webu vyšly, ale tým se k nim rozhodne později.
 - Termíny Kafe&kniha (recept v CLAUDE.md).
 - Loga partnerů v bílé verzi (`src/content/partneri/loga/`).
 - Odkazy na mapy u míst konání (`misto.mapa` v akcích).
-- Je aplikace i pro iPhone?
 - Nasazení Apps Scriptu a proměnná `PUBLIC_APPS_SCRIPT_URL` (`apps-script/README.md`).
 - Po přepnutí domény přepsat v Google Play Console odkaz na zásady aplikace na `/aplikace/ochrana-soukromi/`.
