@@ -21,8 +21,6 @@ galerie:
     alt: "Chlapec u nápisu „čtu“"
   - src: ../../assets/fotky/2025/2025-frydek-mistek-kafe-a-kniha-05.webp
     alt: "Dřevěný strop kavárny Jako doma pod věží"
-  - src: ../../assets/fotky/2025/2025-frydek-mistek-kafe-a-kniha-06.webp
-    alt: "Čtenáři u společného stolu v kavárně"
   - src: ../../assets/fotky/2025/2025-frydek-mistek-kafe-a-kniha-07.webp
     alt: "Čtenářka s knihou v kavárně"
   - src: ../../assets/fotky/2025/2025-frydek-mistek-kafe-a-kniha-08.webp

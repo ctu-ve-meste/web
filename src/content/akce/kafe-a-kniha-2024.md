@@ -15,8 +15,6 @@ coverAlt: "Čtenáři u stolků na zahrádce Nebeské kavárny"
 galerie:
   - src: ../../assets/fotky/2024/2024-frydek-mistek-kafe-a-kniha-02.webp
     alt: "Čtenáři s knihami u stolků v kavárně"
-  - src: ../../assets/fotky/2024/2024-frydek-mistek-kafe-a-kniha-03.webp
-    alt: "Čtenářka si čte u knihovničky"
   - src: ../../assets/fotky/2024/2024-frydek-mistek-kafe-a-kniha-04.webp
     alt: "Čtenáři na zahrádce kavárny"
   - src: ../../assets/fotky/2024/2024-frydek-mistek-kafe-a-kniha-05.webp

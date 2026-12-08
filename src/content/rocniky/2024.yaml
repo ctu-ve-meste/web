@@ -11,8 +11,6 @@ fotky:
     alt: "Čtenáři na dekách a v křeslech v Parku pod zámkem u nápisu „čtu“"
   - src: ../../assets/fotky/2024/2024-frydek-mistek-nocni-cteni-pod-svicnem-01.webp
     alt: "Večerní posezení čtenářů před Antikvariátem Pod Svícnem"
-  - src: ../../assets/fotky/2024/2024-frydek-mistek-ctu-si-v-autobusi-01.webp
-    alt: "Čtenáři s knihami v autobusu linky 301"
   - src: ../../assets/fotky/2024/2024-frydek-mistek-cteni-pod-dekou-01.webp
     alt: "Čtenáři na dekách v parku za tmy, svítí lampa"
   - src: ../../assets/fotky/2024/2024-frydek-mistek-kafe-a-kniha-01.webp
@@ -21,8 +19,6 @@ fotky:
     alt: "Knihobudka na zádech procházejícího muže"
   - src: ../../assets/fotky/2024/2024-frydek-mistek-vyvenci-svoji-knihu-01.webp
     alt: "Žena se psy a knihou u řeky"
-  - src: ../../assets/fotky/2024/2024-frydek-mistek-den-noseni-knih-01.webp
-    alt: "Žena s kloboukem čte na lavičce"
 partneri:   # podle plakátu 2024
   - { nazev: "město Frýdek-Místek", url: "https://www.frydekmistek.cz" }
   - { nazev: "Knihkupectví KAPITOLA", url: "https://www.kapitola.eu" }
