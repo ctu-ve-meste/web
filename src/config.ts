@@ -57,11 +57,11 @@ export const config = {
   turnstileSiteKey: import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? '',
 
   /**
-   * Analytika. Zatím žádná. Web nesmí nastavovat cookies.
+   * Analytika: GoatCounter (anonymní statistiky bez cookies). Web nesmí nastavovat cookies.
    * Možnosti: null | { typ: 'goatcounter', kod: 'nazev' } | { typ: 'cloudflare', token: '...' }
    * Google Analytics by vyžadoval lištu se souhlasem (Consent Mode).
    */
-  analytika: null as
+  analytika: { typ: 'goatcounter', kod: 'ctuvemeste' } as
     | null
     | { typ: 'goatcounter'; kod: string }
     | { typ: 'cloudflare'; token: string },

@@ -37,4 +37,4 @@ Máte právo na přístup ke svým údajům, jejich opravu nebo výmaz, omezení
 
 ## Cookies
 
-Web nepoužívá cookies ani měřicí nástroje, které by vás sledovaly. U formulářů se načítá ověření Cloudflare Turnstile (viz výše), které slouží jen k odlišení lidí od robotů, ne k sledování ani reklamě.
+Web nepoužívá cookies. Návštěvnost měříme nástrojem GoatCounter, který nepoužívá cookies, neukládá nic do vašeho zařízení a nesleduje vás napříč weby. Uchovává jen anonymní souhrnné statistiky (které stránky se čtou, odkud lidé přicházejí, typ zařízení). U formulářů se načítá ověření Cloudflare Turnstile (viz výše), které slouží jen k odlišení lidí od robotů, ne k sledování ani reklamě.
