@@ -8,7 +8,7 @@ import { config } from '../config';
 ---
 {config.turnstileSiteKey && (
   <>
-    <div class="cf-turnstile" data-sitekey={config.turnstileSiteKey} data-language="cs"></div>
+    <div class="cf-turnstile" data-sitekey={config.turnstileSiteKey} data-language="cs" style="margin: var(--space-4) 0 var(--space-3)"></div>
     <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   </>
 )}
