@@ -33,6 +33,7 @@ jobs:
           SITE: ${{ vars.SITE || 'https://ctu-ve-meste.github.io' }}
           BASE: ${{ vars.BASE || '/web' }}
           PUBLIC_APPS_SCRIPT_URL: ${{ vars.PUBLIC_APPS_SCRIPT_URL }}
+          PUBLIC_TURNSTILE_SITEKEY: ${{ vars.PUBLIC_TURNSTILE_SITEKEY }}
 
   deploy:
     needs: build
