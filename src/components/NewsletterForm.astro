@@ -27,7 +27,7 @@ const souhlasText = 'Souhlasím se zpracováním e-mailu pro zasílání newslet
       <input type="checkbox" id={`${id}-souhlas`} name="consent" required value="1" />
       <span>{souhlasText} Více v <a href={url('/ochrana-osobnich-udaju/')}>zásadách ochrany osobních údajů</a>.</span>
     </label>
-    {config.turnstileSiteKey && <div class="cf-turnstile" data-sitekey={config.turnstileSiteKey} data-language="cs"></div>}
+    {config.turnstileSiteKey && <div class="cf-turnstile" data-sitekey={config.turnstileSiteKey} data-language="cs" style="margin: var(--space-4) 0 var(--space-3)"></div>}
     <p><button class="btn" type="submit">Přihlásit se</button></p>
     <p class="nl__stav" id={`${id}-stav`} role="status" aria-live="polite"></p>
     <p class="muted small">Po odeslání vám přijde e-mail, ve kterém odběr potvrdíte.</p>
