@@ -53,6 +53,8 @@ export const config = {
 
   /** URL Google Apps Script web appu. Nastavuje se v .env (PUBLIC_APPS_SCRIPT_URL). */
   appsScriptUrl: import.meta.env.PUBLIC_APPS_SCRIPT_URL ?? '',
+  /** Veřejný klíč Cloudflare Turnstile (CAPTCHA u přihlášení k newsletteru). Prázdný = bez CAPTCHY. */
+  turnstileSiteKey: import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? '',
 
   /**
    * Analytika. Zatím žádná. Web nesmí nastavovat cookies.

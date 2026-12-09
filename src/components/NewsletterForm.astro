@@ -2,7 +2,7 @@
 /**
  * Přihlášení k newsletteru: obyčejný formulář (POST) na web app newsletteru (config.appsScriptUrl),
  * který vyřídí handleSignup_ v Code.gs (potvrzovací e-mail, double opt-in). Funguje i bez JavaScriptu.
- * Ochrana proti spamu: skryté pole (honeypot) + čas načtení stránky `ts`. Žádná reCAPTCHA.
+ * Ochrana proti spamu: skryté pole (honeypot) + čas načtení stránky `ts`. Navíc CAPTCHA Cloudflare Turnstile, když je nastavený PUBLIC_TURNSTILE_SITEKEY (ověřuje ji Code.gs).
  * Když URL web appu není nastavená, ukáže se náhradní odkaz na e-mail.
  */
 import { config } from '../config';
@@ -27,6 +27,7 @@ const souhlasText = 'Souhlasím se zpracováním e-mailu pro zasílání newslet
       <input type="checkbox" id={`${id}-souhlas`} name="consent" required value="1" />
       <span>{souhlasText} Více v <a href={url('/ochrana-osobnich-udaju/')}>zásadách ochrany osobních údajů</a>.</span>
     </label>
+    {config.turnstileSiteKey && <div class="cf-turnstile" data-sitekey={config.turnstileSiteKey} data-language="cs"></div>}
     <p><button class="btn" type="submit">Přihlásit se</button></p>
     <p class="nl__stav" id={`${id}-stav`} role="status" aria-live="polite"></p>
     <p class="muted small">Po odeslání vám přijde e-mail, ve kterém odběr potvrdíte.</p>
@@ -37,6 +38,8 @@ const souhlasText = 'Souhlasím se zpracováním e-mailu pro zasílání newslet
     <a href={`mailto:${config.emailNewsletter}?subject=Chci%20newsletter`}>{config.emailNewsletter}</a> a přidáme vás.
   </p>
 )}
+
+{config.turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 
 <script>
   // ts = čas načtení stránky (příliš rychlé odeslání newsletter bere jako robota).
