@@ -5,6 +5,7 @@
  * (config.formulare.mesto), případně e-mail.
  */
 import { config } from '../config';
+import Turnstile from './Turnstile.astro';
 import { url } from '../lib/url';
 const mailto = `mailto:${config.email}?subject=${encodeURIComponent('Chceme Čtu ve městě i u nás')}`;
 ---
@@ -42,6 +43,7 @@ const mailto = `mailto:${config.email}?subject=${encodeURIComponent('Chceme Čtu
       <input type="checkbox" id="pm-souhlas" name="souhlas" required value="Souhlasím se zpracováním údajů pro vyřízení přihlášky města." />
       <span>Souhlasím se zpracováním údajů pro vyřízení přihlášky (<a href={url('/ochrana-osobnich-udaju/')}>zásady</a>).</span>
     </label>
+    <Turnstile />
     <p><button class="btn" type="submit">Odeslat přihlášku</button></p>
     <p class="pm__stav" id="pm-stav" role="status" aria-live="polite"></p>
   </form>
@@ -81,12 +83,14 @@ const mailto = `mailto:${config.email}?subject=${encodeURIComponent('Chceme Čtu
         const r = await odeslat(form.dataset.url!, {
           akce: 'mesto', jmeno: t('jmeno'), mesto: t('mesto'), email: t('email'), telefon: t('telefon'),
           odkud: t('odkud'), poznamka: t('poznamka'), souhlas: fd.get('souhlas'), web: t('web'), cas: Date.now() - start,
+          captcha: String(fd.get('cf-turnstile-response') ?? ''),
         });
         stav.textContent = r.ok ? 'Děkujeme, přihlášku máme. Brzy se vám ozveme.' : r.zprava ?? 'Něco se nepovedlo, napište nám prosím e-mailem.';
         if (r.ok) form.reset();
       } catch {
         stav.textContent = 'Něco se nepovedlo, napište nám prosím e-mailem.';
       } finally {
+        (window as unknown as { turnstile?: { reset(): void } }).turnstile?.reset();
         btn.disabled = false;
       }
     });

@@ -41,6 +41,10 @@ var CHYBA_ULOZENI = 'Zprávu se teď nepodařilo uložit. Napište nám prosím 
 function DoWebPost(e) {
   try {
     var data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    // CAPTCHA (Turnstile): zapíná se vlastností skriptu TURNSTILE_SECRET, funkce jsou v Code.gs
+    if (typeof turnstileOn_ === 'function' && turnstileOn_() && !turnstileOk_(data.captcha)) {
+      return json_({ ok: false, zprava: 'Nepodařilo se ověřit, že jste člověk. Zkuste to prosím znovu, nebo nám napište e-mailem.' });
+    }
     switch (data.akce) {
       case 'kontakt': return json_(kontakt_(data));
       case 'mesto': return json_(mesto_(data));

@@ -1,0 +1,14 @@
+---
+/**
+ * CAPTCHA Cloudflare Turnstile pro formuláře odesílané přes JavaScript (kontakt, přihláška města).
+ * Zobrazí se jen když je nastavený PUBLIC_TURNSTILE_SITEKEY. Token je v poli `cf-turnstile-response`
+ * uvnitř formuláře, ověřuje ho Apps Script (turnstileOk_ v Code.gs).
+ */
+import { config } from '../config';
+---
+{config.turnstileSiteKey && (
+  <>
+    <div class="cf-turnstile" data-sitekey={config.turnstileSiteKey} data-language="cs"></div>
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  </>
+)}
