@@ -218,6 +218,17 @@ const newsletter = defineCollection({
     name: 'newsletter-archiv',
     load: async ({ store, parseData, logger }) => {
       try {
+        // Pro místní zkoušku bez internetu: NEWSLETTER_ARCHIV_DIR=/cesta/ke/složce s <RRRR-MM>.json
+        const mistni = process.env.NEWSLETTER_ARCHIV_DIR;
+        if (mistni) {
+          const { readdir, readFile } = await import('node:fs/promises');
+          store.clear();
+          for (const n of (await readdir(mistni)).filter((x) => /^\d{4}-\d{2}\.json$/.test(x))) {
+            const id = n.replace('.json', '');
+            store.set({ id, data: await parseData({ id, data: JSON.parse(await readFile(`${mistni}/${n}`, 'utf8')) }) });
+          }
+          return;
+        }
         const hlavicky = {
           'User-Agent': 'ctuvemeste-web',
           Accept: 'application/vnd.github+json',

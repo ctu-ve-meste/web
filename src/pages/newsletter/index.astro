@@ -6,6 +6,7 @@ import SectionHeading from '../../components/SectionHeading.astro';
 import NewsletterForm from '../../components/NewsletterForm.astro';
 import { config } from '../../config';
 import { url } from '../../lib/url';
+import { mesicSlovy, temata } from '../../lib/newsletter';
 const s = (await getEntry('stranky', 'newsletter'))!;
 const { Content } = await render(s);
 const vydani = (await getCollection('newsletter')).sort((a, b) => b.data.mesic.localeCompare(a.data.mesic));
@@ -31,11 +32,39 @@ const fotka = (await getEntry('rocniky', '2026'))!.data.fotky[7];
   {vydani.length > 0 && (
     <section class="container section" id="archiv">
       <SectionHeading label="ARCHIV">Dřívější newslettery</SectionHeading>
-      <ul class="prose">
-        {vydani.map((v) => (
-          <li><a href={url(`/newsletter/${v.data.mesic}/`)}>{v.data.predmet}</a></li>
-        ))}
+      <ul class="grid" role="list">
+        {vydani.map((v) => {
+          const t = temata(v.data.html);
+          return (
+            <li>
+              <article class="vydani-karta">
+                <p class="label vydani-karta__mesic">{mesicSlovy(v.data.mesic)}</p>
+                <h3 class="vydani-karta__title"><a href={url(`/newsletter/${v.data.mesic}/`)}>{v.data.predmet}</a></h3>
+                {t.length > 0 && (
+                  <ul class="vydani-karta__temata">
+                    {t.slice(0, 3).map((x) => <li>{x}</li>)}
+                    {t.length > 3 && <li class="muted">a další</li>}
+                  </ul>
+                )}
+              </article>
+            </li>
+          );
+        })}
       </ul>
     </section>
   )}
 </BaseLayout>
+
+<style>
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+  .vydani-karta { position: relative; height: 100%; background: var(--gray-1); border: var(--border); border-radius: var(--radius-card); padding: var(--space-4); }
+  .vydani-karta__mesic { color: var(--text-muted); margin-bottom: var(--space-2); }
+  .vydani-karta__title { font-size: var(--fs-h3); margin-bottom: var(--space-3); }
+  .vydani-karta__title a { text-decoration: none; }
+  .vydani-karta__title a::after { content: ''; position: absolute; inset: 0; }
+  .vydani-karta:hover { border-color: var(--accent); }
+  .vydani-karta:hover .vydani-karta__title a { color: var(--accent); }
+  .vydani-karta:focus-within { outline: var(--focus); outline-offset: 3px; }
+  .vydani-karta__title a:focus-visible { outline: none; }
+  .vydani-karta__temata { margin: 0; padding-left: 1.1rem; font-size: var(--fs-small); }
+</style>
