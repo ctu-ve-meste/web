@@ -1,13 +1,34 @@
 ---
 /**
  * Jedno vydání newsletteru na webu (cíl odkazu „Zobrazit v prohlížeči“ z e-mailu).
- * HTML e-mailu je samostatná stránka (vlastní doctype i styly), proto se vypisuje beze změny.
+ * HTML e-mailu se vkládá do běžné stránky webu, takže návštěvník má záhlaví, patičku a cestu zpět.
  */
 import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { mesicSlovy, teloEmailu } from '../../lib/newsletter';
+import { url } from '../../lib/url';
 export async function getStaticPaths() {
   const vydani = await getCollection('newsletter');
-  return vydani.map((v) => ({ params: { mesic: v.data.mesic }, props: { html: v.data.html } }));
+  return vydani.map((v) => ({ params: { mesic: v.data.mesic }, props: { v } }));
 }
-const { html } = Astro.props;
+const { v } = Astro.props;
+const { styly, telo } = teloEmailu(v.data.html);
 ---
-<Fragment set:html={html} />
+<BaseLayout title={v.data.predmet} description={`Newsletter Čtu ve městě, ${mesicSlovy(v.data.mesic).toLowerCase()}.`}>
+  <section class="container section">
+    <p><a href={url('/newsletter/#archiv')}>← Všechny newslettery</a></p>
+    <p class="muted">Takhle vypadal newsletter z {mesicSlovy(v.data.mesic).toLowerCase()}. Další chcete dostávat e-mailem? <a href={url('/newsletter/')}>Přihlaste se k odběru</a>.</p>
+    <div class="vydani" set:html={telo} />
+  </section>
+  <style is:inline set:html={styly} />
+</BaseLayout>
+
+<style>
+  .vydani { margin-top: var(--space-5); border: var(--border); border-radius: var(--radius-card); overflow: hidden; background: #000; }
+  .vydani { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.4; }
+  .vydani :global(img) { max-width: 100%; }
+  /* Vydání se zobrazuje jako v e-mailu, ne ve stylu webu (písmo, podtržení odkazů). */
+  .vydani :global(a) { border: 0; background: none; box-shadow: none; text-decoration: none; }
+  .vydani :global(p a), .vydani :global(td a) { text-decoration: underline; }
+  .vydani :global(*) { font-family: Arial, Helvetica, sans-serif; }
+</style>
