@@ -13,9 +13,11 @@ description: Jak spolek Čtu ve městě, z.s. zpracovává osobní údaje odběr
 - **Kontaktní formulář:** jméno (nepovinné), e-mail a text zprávy. Účelem je odpovědět vám. Pokud zvolíte téma, uložíme i to.
 - **Přihláška města:** jméno, město, e-mail, telefon (nepovinné), odkud o nás víte (nepovinné) a poznámka (nepovinné). Účelem je ozvat se vám ohledně festivalu ve vašem městě.
 
+- **Ochrana formulářů před roboty:** formuláře (newsletter, kontakt, přihláška města) chrání služba Cloudflare Turnstile. Při jejím spuštění se Cloudflare předá IP adresa a technické údaje o vašem prohlížeči a zařízení, aby poznal, že formulář nevyplňuje robot. My tyto údaje neukládáme a nepoužíváme je k ničemu jinému. Účelem je chránit formuláře a tabulky před spamem a zneužitím.
+
 ## Právní základ
 
-Souhlas, který udělujete zaškrtnutím políčka ve formuláři (u newsletteru ho navíc potvrzujete kliknutím na odkaz v e-mailu). Souhlas můžete kdykoli odvolat.
+Souhlas, který udělujete zaškrtnutím políčka ve formuláři (u newsletteru ho navíc potvrzujete kliknutím na odkaz v e-mailu). Souhlas můžete kdykoli odvolat. Ochranu formulářů před roboty zajišťujeme na základě oprávněného zájmu spolku na bezpečném provozu webu.
 
 ## Jak dlouho údaje uchováváme
 
@@ -27,10 +29,12 @@ Souhlas, který udělujete zaškrtnutím políčka ve formuláři (u newsletteru
 
 Údaje ukládáme v Google Workspace, který spolek používá (Google tabulky a e-mail). Jeho poskytovatel Google LLC může údaje zpracovávat i mimo EU na základě standardních smluvních doložek.
 
+Ověření, že formulář vyplňuje člověk, zajišťuje Cloudflare, Inc. (USA), který údaje zpracovává jako samostatný správce. Více v [zásadách ochrany osobních údajů Cloudflare](https://www.cloudflare.com/privacypolicy/).
+
 ## Vaše práva
 
 Máte právo na přístup ke svým údajům, jejich opravu nebo výmaz, omezení zpracování, přenositelnost, odvolání souhlasu a právo podat stížnost u Úřadu pro ochranu osobních údajů (www.uoou.cz).
 
 ## Cookies
 
-Web nepoužívá cookies ani měřicí nástroje, které by vás sledovaly.
+Web nepoužívá cookies ani měřicí nástroje, které by vás sledovaly. U formulářů se načítá ověření Cloudflare Turnstile (viz výše), které slouží jen k odlišení lidí od robotů, ne k sledování ani reklamě.
