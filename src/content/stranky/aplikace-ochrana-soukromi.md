@@ -31,8 +31,8 @@ description: Jak aplikace Knižní seznamka a deník zachází s údaji uživate
 <h2>3. Právní základ zpracování</h2>
 <ul>
 <li><strong>Nezbytnost pro poskytnutí služby (čl. 6 odst. 1 písm. b) GDPR):</strong> Device ID, polička, čtenářská série, token pro oznámení a nahlášené knihy.</li>
-<li><strong>Oprávněný zájem (čl. 6 odst. 1 písm. f) GDPR):</strong> dočasné zpracování IP adresy pro bezpečnost a stabilitu provozu.</li>
-<li><strong>Souhlas (čl. 6 odst. 1 písm. a) GDPR):</strong> chybová hlášení (Sentry), přístup k poloze (jen pro zobrazení vaší pozice na mapě, v telefonu) a k oznámením. Oprávnění k poloze a oznámením můžete kdykoliv odebrat v nastavení telefonu. </li>
+<li><strong>Oprávněný zájem (čl. 6 odst. 1 písm. f) GDPR):</strong> dočasné zpracování IP adresy pro bezpečnost a stabilitu provozu a chybová hlášení (Sentry), která nám umožňují opravovat chyby a udržet Aplikaci stabilní. Hlášení obsahují jen otisk (hash) Device ID. Proti tomuto zpracování můžete vznést námitku na kontaktu níže.</li>
+<li><strong>Souhlas (čl. 6 odst. 1 písm. a) GDPR):</strong> přístup k poloze (jen pro zobrazení vaší pozice na mapě, v telefonu) a k oznámením. Oprávnění k poloze a oznámením můžete kdykoliv odebrat v nastavení telefonu.</li>
 </ul>
 
 <h2>4. Služby třetích stran</h2>
@@ -41,8 +41,8 @@ description: Jak aplikace Knižní seznamka a deník zachází s údaji uživate
 <li><strong>Firebase Cloud Messaging (Google):</strong> doručování push oznámení.</li>
 <li><strong>Zdroje obálek a údajů o knihách</strong> (Kosmas a Euromedia, Národní knihovna ČR, ObalkyKnih.cz, Open Library, Google Books): obálky stahuje náš server a Aplikace je načítá od nás, takže těmto službám nepředáváme vaši IP adresu ani Device ID.</li>
 <li><strong>Obrázky akcí:</strong> pokud je fotka akce zveřejněna na jiném webu (např. u pořadatele), telefon ji stahuje přímo odtud a tento web vidí vaši IP adresu.</li>
-<li><strong>Cloudflare R2 (Cloudflare, Inc.):</strong> úložiště nočních záloh databáze. </li>
-<li><strong>Sentry (sentry.io):</strong> automatická chybová hlášení a měření rychlosti (model zařízení, verze systému a Aplikace, doba trvání požadavků, místo chyby v kódu). Hlášení obsahují jen jednosměrný otisk (hash) Device ID, ne samotné Device ID, a neobsahují vyhledávací dotazy. Data se zpracovávají na serverech v EU. </li>
+<li><strong>Cloudflare R2 (Cloudflare, Inc.):</strong> úložiště nočních záloh databáze.</li>
+<li><strong>Sentry (sentry.io):</strong> automatická chybová hlášení a měření rychlosti (model zařízení, verze systému a Aplikace, doba trvání požadavků, místo chyby v kódu). Hlášení obsahují jen jednosměrný otisk (hash) Device ID, ne samotné Device ID, a neobsahují vyhledávací dotazy. Data se zpracovávají na serverech v EU.</li>
 </ul>
 <p>Vaše data nikdy neprodáváme, neposkytujeme k marketingu a nepoužíváme k cílení reklamy. Aplikace neobsahuje reklamy ani reklamní identifikátor.</p>
 
