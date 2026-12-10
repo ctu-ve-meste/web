@@ -63,5 +63,5 @@ description: Jak aplikace Knižní seznamka a deník zachází s údaji uživate
 <p>
 <strong>Název:</strong> Čtu ve městě, z.s.<br>
 <strong>Adresa:</strong> Hlavní třída 107, Místek, 738 01 Frýdek-Místek<br>
-<strong>E-mail:</strong> ctuvemeste.cz@gmail.com
+<strong>E-mail:</strong> tobias.otta@ctuvemeste.cz
 </p>
