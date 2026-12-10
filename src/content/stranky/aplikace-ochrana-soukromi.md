@@ -42,7 +42,7 @@ description: Jak aplikace Knižní seznamka a deník zachází s údaji uživate
 <li><strong>Zdroje obálek a údajů o knihách</strong> (Kosmas a Euromedia, Národní knihovna ČR, ObalkyKnih.cz, Open Library, Google Books): obálky stahuje náš server a Aplikace je načítá od nás, takže těmto službám nepředáváme vaši IP adresu ani Device ID.</li>
 <li><strong>Obrázky akcí:</strong> pokud je fotka akce zveřejněna na jiném webu (např. u pořadatele), telefon ji stahuje přímo odtud a tento web vidí vaši IP adresu.</li>
 <li><strong>Cloudflare R2 (Cloudflare, Inc.):</strong> úložiště nočních záloh databáze.</li>
-<li><strong>Sentry (sentry.io):</strong> automatická chybová hlášení a měření rychlosti (model zařízení, verze systému a Aplikace, doba trvání požadavků, místo chyby v kódu). Hlášení obsahují jen jednosměrný otisk (hash) Device ID, ne samotné Device ID, a neobsahují vyhledávací dotazy. Data se zpracovávají na serverech v EU.</li>
+<li><strong>Sentry (sentry.io):</strong> automatická chybová hlášení a měření rychlosti (model zařízení, verze systému a Aplikace, doba trvání požadavků, místo chyby v kódu). Hlášení obsahují jen jednosměrný otisk (hash) Device ID, ne samotné Device ID, a neobsahují vyhledávací dotazy. Data se zpracovávají na serverech v EU (Německo) a uchovávají se zpravidla 90 dní.</li>
 </ul>
 <p>Vaše data nikdy neprodáváme, neposkytujeme k marketingu a nepoužíváme k cílení reklamy. Aplikace neobsahuje reklamy ani reklamní identifikátor.</p>
 
