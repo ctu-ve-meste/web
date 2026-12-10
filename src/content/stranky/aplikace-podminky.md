@@ -6,7 +6,9 @@ description: Podmínky použití mobilní aplikace Knižní seznamka a deník.
 <p><strong>Poslední aktualizace:</strong> 10. prosince 2026</p>
 
 <p>Tyto Podmínky použití ("Podmínky") upravují váš přístup a používání mobilní aplikace Čtu ve městě ("Aplikace"), kterou provozuje spolek <strong>Čtu ve městě, z.s.</strong> Používáním Aplikace s těmito Podmínkami souhlasíte.</p>
-<p>Zpracování vašich osobních údajů v souvislosti s používáním Aplikace se řídí samostatnými <a href="/aplikace/ochrana-soukromi/">Zásadami ochrany osobních údajů</a>, které tvoří nedílnou součást těchto Podmínek.</p>
+
+Zpracování vašich osobních údajů v souvislosti s používáním Aplikace se řídí samostatnými [Zásadami ochrany osobních údajů](/aplikace/ochrana-soukromi/), které tvoří nedílnou součást těchto Podmínek.
+
 <h2>1. Povaha aplikace a vyloučení odpovědnosti (Režim "Tak, jak je")</h2>
 <p>Aplikace je vyvíjena jako neziskový, komunitní a studentský projekt pro účely literárního festivalu Čtu ve městě. Aplikace je poskytována ve stavu <strong>"tak, jak je" (as-is)</strong> a "jak je dostupná".</p>
 <ul>
