@@ -123,7 +123,7 @@ export const obtiznosti = {
         vysvetleni: 'Literární historik, spisovatel a historik v hospodě Datlovna.',
       },
       {
-        otazka: 'Která čtveřice knihkupectví se zapojila do Dne čichání ke knihám v prosinci 2024?',
+        otazka: 'Která čtveřice knihkupectví a antikvariátů se zapojila do Dne čichání ke knihám v prosinci 2024?',
         moznosti: [
           'Kapitola, Knihárium, Jakub, Pod Svícnem',
           'Kapitola, Knihy Dobrovský, Jakub, Pod Svícnem',
@@ -145,14 +145,14 @@ export const obtiznosti = {
         zdroj: 'časopis Čtenář, 2025',
       },
       {
-        otazka: 'Jak měla podle původního plánu vypadat akce Čtu si na Riviéře?',
+        otazka: 'Jak Jan Becher v létě 2025 popsal plánovanou akci Čtu si na Riviéře?',
         moznosti: [
           'Písek na chodnících, lehátka a slunečníky na sídlišti',
           'Čtení na nafukovacích lehátkách v bazénu',
           'Čtení na dekách podél Ostravice',
           'Letní kino s promítáním moře',
         ],
-        vysvetleni: 'Lidé měli přijít s knihou, v plavkách a s ručníkem.',
+        vysvetleni: 'Plán počítal s tím, že lidé přijdou s knihou, v plavkách a s ručníkem.',
         zdroj: 'časopis Čtenář, 2025',
       },
       {

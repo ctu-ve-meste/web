@@ -42,7 +42,7 @@ import { absUrl, url } from '../lib/url';
       <div data-krok="vysledek" hidden>
         <p class="label label--accent" data-skore></p>
         <div class="kviz__koruna-box">
-          <span class="kviz__koruna" data-koruna aria-hidden="true">👑</span>
+          <svg class="kviz__koruna" data-koruna aria-hidden="true" viewBox="0 0 64 44" width="72" height="50"><path fill="var(--accent)" d="M4 40 0 8l16 14L32 0l16 22L64 8l-4 32z"/><path fill="#000" fill-opacity=".25" d="M4 34h56v6H4z"/></svg>
           <h2 class="kviz__titul" data-titul tabindex="-1"></h2>
           <div class="kviz__konfety" data-konfety aria-hidden="true"></div>
         </div>
@@ -109,12 +109,12 @@ import { absUrl, url } from '../lib/url';
   .kviz__zdroj { font-size: var(--fs-small); font-style: italic; margin-top: var(--space-1); }
   .kviz__zdroj:empty { display: none; }
   .kviz__koruna-box { position: relative; }
-  .kviz__koruna { display: none; font-size: 3rem; line-height: 1; }
+  .kviz__koruna { display: none; margin-bottom: var(--space-2); }
   .kviz__koruna-box.korunovan .kviz__koruna { display: block; animation: koruna 1.1s var(--ease) both; }
   .kviz__konfety { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
-  .kviz__konfety :global(i) { position: absolute; top: 0; width: 0.6rem; height: 0.6rem; border-radius: 50%; animation: konfeta 1.6s ease-out both; }
+  .kviz__konfety :global(i) { position: absolute; top: 0; width: 0.35rem; height: 0.8rem; border-radius: 1px; animation: konfeta 1.6s ease-out both; }
   @keyframes koruna { 0% { transform: translateY(-2.5rem) rotate(-20deg); opacity: 0; } 60% { transform: translateY(0.3rem) rotate(6deg); opacity: 1; } 100% { transform: none; opacity: 1; } }
-  @keyframes konfeta { 0% { transform: translate(0, 0) scale(0.4); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; } }
+  @keyframes konfeta { 0% { transform: translate(0, 0) scale(0.4); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) rotate(360deg) scale(1); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .kviz__koruna-box.korunovan .kviz__koruna { animation: none; } .kviz__konfety { display: none; } }
   .kviz__titul { font-size: var(--fs-h2); line-height: var(--lh-head); margin: var(--space-2) 0 var(--space-3); }
   .kviz__zapis { margin-top: var(--space-5); padding-top: var(--space-4); border-top: var(--border); }
@@ -182,11 +182,13 @@ import { absUrl, url } from '../lib/url';
           q('[data-vysvetleni]').hidden = false;
           dalsi.textContent = i === poradi.length - 1 ? 'Zobrazit výsledek' : 'Další';
           dalsi.hidden = false;
-          dalsi.focus();
+          dalsi.focus({ preventScroll: true });
+          dalsi.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         });
         box.append(b);
       }
       h.focus({ preventScroll: true });
+      if (i > 0 && kviz.getBoundingClientRect().top < 0) kviz.scrollIntoView({ block: 'start' });
     };
 
     const vysledek = () => {
@@ -207,7 +209,7 @@ import { absUrl, url } from '../lib/url';
         for (let k = 0; k < 24; k++) {
           const c = document.createElement('i');
           const uhel = (Math.PI * 2 * k) / 24;
-          c.style.cssText = `left:3rem;background:${barvy[k % 4]};--dx:${Math.cos(uhel) * (90 + (k % 3) * 40)}px;--dy:${Math.sin(uhel) * (70 + (k % 3) * 30)}px;animation-delay:${0.5 + (k % 4) * 0.05}s`;
+          c.style.cssText = `left:3rem;transform:rotate(${k * 37}deg);background:${barvy[k % 4]};--dx:${Math.cos(uhel) * (90 + (k % 3) * 40)}px;--dy:${Math.sin(uhel) * (70 + (k % 3) * 30)}px;animation-delay:${0.5 + (k % 4) * 0.05}s`;
           konfety.append(c);
         }
       }
