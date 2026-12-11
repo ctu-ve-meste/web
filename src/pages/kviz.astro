@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import { obtiznosti } from '../data/kviz';
+import Turnstile from '../components/Turnstile.astro';
+import { config } from '../config';
 import { url } from '../lib/url';
 ---
 <BaseLayout
@@ -9,7 +11,7 @@ import { url } from '../lib/url';
   description="Kolik toho víte o festivalu Čtu ve městě? Vyzkoušejte kvíz a získejte titul."
   noindex
 >
-  <section class="container section kviz" data-kviz>
+  <section class="container section kviz" data-kviz data-url={config.appsScriptUrl}>
     <SectionHeading as="h1" label="KVÍZ" spines>Poznáte festival</SectionHeading>
     <div class="kviz__box">
       <script type="application/json" id="kviz-data" set:html={JSON.stringify(obtiznosti)}></script>
@@ -44,7 +46,35 @@ import { url } from '../lib/url';
           <a class="btn btn--ghost" href={url('/akce/')}>Podívat se na akce</a>
         </p>
         <p class="muted" data-kopirovano aria-live="polite"></p>
+
+        {config.appsScriptUrl && (
+          <form class="kviz__zapis" data-zapis hidden novalidate>
+            <h3>Chcete se objevit v žebříčku?</h3>
+            <div class="field">
+              <label for="kz-prezdivka">Přezdívka <span class="muted">(2 až 20 znaků)</span></label>
+              <input class="input" id="kz-prezdivka" name="prezdivka" type="text" maxlength="20" autocomplete="off" required />
+            </div>
+            <div class="kviz__hp" aria-hidden="true">
+              <label for="kz-web">Nevyplňujte</label>
+              <input id="kz-web" name="web" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <label class="check">
+              <input type="checkbox" id="kz-souhlas" name="souhlas" required value="Souhlasím se zveřejněním přezdívky a skóre v žebříčku." />
+              <span>Souhlasím se zveřejněním přezdívky a skóre v žebříčku. Nepište celé jméno (<a href={url('/ochrana-osobnich-udaju/')}>zásady</a>).</span>
+            </label>
+            <Turnstile />
+            <p><button class="btn" type="submit">Přidat do žebříčku</button></p>
+            <p class="kviz__stav" data-zapis-stav role="status" aria-live="polite"></p>
+          </form>
+        )}
       </div>
+
+      {config.appsScriptUrl && (
+        <div class="kviz__zebricek" data-zebricek-box hidden>
+          <h2 class="kviz__zebricek-h">Žebříček Fajnšmekrů</h2>
+          <ol data-zebricek></ol>
+        </div>
+      )}
 
       <noscript><p class="muted">Kvíz potřebuje zapnutý JavaScript.</p></noscript>
     </div>
@@ -68,10 +98,18 @@ import { url } from '../lib/url';
   .kviz__moznosti button.spatne { border-color: var(--white); text-decoration: line-through; }
   .kviz__vysvetleni { margin: var(--space-4) 0 var(--space-3); color: var(--text-muted); }
   .kviz__titul { font-size: var(--fs-h2); line-height: var(--lh-head); margin: var(--space-2) 0 var(--space-3); }
+  .kviz__zapis { margin-top: var(--space-5); padding-top: var(--space-4); border-top: var(--border); }
+  .kviz__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .kviz__stav { min-height: 1.5em; font-family: var(--font-head); font-weight: 700; }
+  .kviz__zebricek { margin-top: var(--space-6); }
+  .kviz__zebricek-h { font-size: var(--fs-h3); margin-bottom: var(--space-3); }
+  .kviz__zebricek ol { padding-left: var(--space-4); }
+  .kviz__zebricek li { padding: var(--space-1) 0; }
   .kviz__tlacitka { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
 </style>
 
 <script>
+  import { odeslat } from '../lib/apps-script';
   type Otazka = { otazka: string; moznosti: string[]; vysvetleni: string };
   type Obtiznost = { nazev: string; tituly: { od: number; titul: string }[]; otazky: Otazka[] };
 
@@ -92,7 +130,8 @@ import { url } from '../lib/url';
       return b;
     };
 
-    let o: Obtiznost, poradi: Otazka[], i = 0, body = 0, titul = '';
+    let o: Obtiznost, klic = '', poradi: Otazka[], i = 0, body = 0, titul = '', zacatek = 0;
+    const urlAppu = kviz.dataset.url;
     const dalsi = q<HTMLButtonElement>('[data-dalsi]');
 
     const zobraz = () => {
@@ -140,13 +179,21 @@ import { url } from '../lib/url';
           ? 'Čistý zásah. Troufnete si na Fajnšmekra?'
           : 'Děkujeme, že čtete s námi. Hvězdami jsou čtenáři.';
       q('[data-kopirovano]').textContent = '';
+      const zapis = kviz.querySelector<HTMLFormElement>('[data-zapis]');
+      if (zapis) {
+        zapis.hidden = klic !== 'znalec';
+        zapis.querySelector('button')!.disabled = false;
+        q('[data-zapis-stav]').textContent = '';
+      }
       ukaz('vysledek');
       q('[data-titul]').focus();
     };
 
     kviz.querySelectorAll<HTMLButtonElement>('[data-start]').forEach((b) =>
       b.addEventListener('click', () => {
-        o = data[b.dataset.start!];
+        klic = b.dataset.start!;
+        o = data[klic];
+        zacatek = Date.now();
         poradi = zamichej(o.otazky);
         i = 0;
         body = 0;
@@ -155,6 +202,46 @@ import { url } from '../lib/url';
       }),
     );
     dalsi.addEventListener('click', () => (++i < poradi.length ? zobraz() : vysledek()));
+    const nactiZebricek = async () => {
+      if (!urlAppu) return;
+      try {
+        const r = (await odeslat(urlAppu, { akce: 'kviz-zebricek' })) as { ok: boolean; zebricek?: { prezdivka: string; skore: number }[] };
+        if (!r.ok || !r.zebricek?.length) return;
+        const ol = q('[data-zebricek]');
+        ol.replaceChildren(...r.zebricek.map((z) => {
+          const li = document.createElement('li');
+          li.textContent = `${z.prezdivka}: ${z.skore} z 10`;
+          return li;
+        }));
+        q('[data-zebricek-box]').hidden = false;
+      } catch { /* žebříček je bonus, bez něj kvíz funguje */ }
+    };
+    nactiZebricek();
+    kviz.querySelector<HTMLFormElement>('[data-zapis]')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.currentTarget as HTMLFormElement;
+      const fd = new FormData(f);
+      const stav = q('[data-zapis-stav]');
+      const prezdivka = String(fd.get('prezdivka') ?? '').trim();
+      if (prezdivka.length < 2 || prezdivka.length > 20) { stav.textContent = 'Přezdívka má mít 2 až 20 znaků.'; return; }
+      if (!fd.get('souhlas')) { stav.textContent = 'Potřebujeme váš souhlas se zveřejněním.'; return; }
+      const btn = f.querySelector('button')!;
+      btn.disabled = true;
+      stav.textContent = 'Odesíláme…';
+      try {
+        const r = await odeslat(urlAppu!, {
+          akce: 'kviz-skore', prezdivka, skore: body, obtiznost: klic, souhlas: fd.get('souhlas'),
+          web: fd.get('web') ?? '', cas: Date.now() - zacatek, captcha: fd.get('cf-turnstile-response') ?? '',
+        });
+        stav.textContent = r.ok ? 'Hotovo, žebříček se obnoví během pár minut.' : r.zprava ?? 'Něco se nepovedlo.';
+        if (!r.ok) btn.disabled = false;
+      } catch {
+        stav.textContent = 'Něco se nepovedlo, zkuste to prosím později.';
+        btn.disabled = false;
+      } finally {
+        (window as unknown as { turnstile?: { reset(): void } }).turnstile?.reset();
+      }
+    });
     q('[data-znovu]').addEventListener('click', () => ukaz('vyber'));
     q('[data-kopirovat]').addEventListener('click', async () => {
       const text = `Festivalový kvíz Čtu ve městě (${o.nazev}): ${body} z ${poradi.length}, titul „${titul}“. ${location.href}`;
