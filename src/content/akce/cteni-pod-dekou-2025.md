@@ -4,6 +4,7 @@ date: 2025-09-06
 timeStart: "19:30"
 rocnik: 2025
 typ: festival
+proDeti: true
 mesto: frydek-mistek
 format: cteni-pod-dekou
 misto:

@@ -5,6 +5,7 @@ timeStart: "19:30"
 timeEnd: "22:00"
 rocnik: 2024
 typ: festival
+proDeti: true
 mesto: frydek-mistek
 format: cteni-pod-dekou
 misto:
