@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TextPanel from '../components/TextPanel.astro';
 import KdyKdeKolik from '../components/KdyKdeKolik.astro';
+import JakSeKNamDostanete from '../components/JakSeKNamDostanete.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import EventCard from '../components/EventCard.astro';
 import { vsechnyAkce, chronologicky } from '../lib/akce';
@@ -51,6 +52,7 @@ for (const a of akce) {
         </section>
       ))
     )}
+    <JakSeKNamDostanete akce={akce} />
   </section>
 </BaseLayout>
 

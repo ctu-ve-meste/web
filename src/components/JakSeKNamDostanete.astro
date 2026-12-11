@@ -1,0 +1,40 @@
+---
+/**
+ * „Jak se k nám dostanete“: místa konání akcí ročníku s odkazem na mapu a navigaci.
+ * Bez vložené mapy (žádné cookies ani cizí skripty), jen odkazy na Mapy.cz.
+ * Místa se berou z akcí, nic se tu nevymýšlí.
+ */
+import { getEntry } from 'astro:content';
+import type { Akce } from '../lib/akce';
+interface Props { akce: Akce[] }
+const { akce } = Astro.props;
+const mista = new Map<string, { nazev: string; adresa?: string; mesto: string; mapa: string }>();
+for (const a of akce) {
+  const m = a.data.misto;
+  if (mista.has(m.nazev)) continue;
+  const mesto = (await getEntry(a.data.mesto))?.data.nazev ?? '';
+  const dotaz = encodeURIComponent([m.adresa ?? m.nazev, mesto].filter(Boolean).join(', '));
+  mista.set(m.nazev, { nazev: m.nazev, adresa: m.adresa, mesto, mapa: m.mapa ?? `https://mapy.cz/zakladni?q=${dotaz}` });
+}
+---
+{mista.size > 0 && (
+  <section aria-labelledby="jak-se-dostat" class="jak">
+    <h2 id="jak-se-dostat">Kde se čte a jak se k nám dostanete<span class="dot" aria-hidden="true">.</span></h2>
+    <ul role="list">
+      {[...mista.values()].map((m) => (
+        <li>
+          <strong>{m.nazev}</strong>{m.mesto && !m.nazev.includes(m.mesto) && <>, {m.mesto}</>}
+          {m.adresa && !m.nazev.startsWith(m.adresa) && <><br /><span class="muted">{m.adresa}</span></>}
+          <br /><a href={m.mapa} rel="noopener">Ukázat na mapě a naplánovat cestu</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .jak { margin-top: var(--space-6); }
+  .jak ul { list-style: none; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+  .jak li { border: var(--border); border-radius: var(--radius-card); padding: var(--space-3); }
+  .jak a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>

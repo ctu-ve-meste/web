@@ -1,0 +1,23 @@
+---
+/** Sdílení akce: nativní sdílení v telefonu, jinak zkopírování odkazu. Bez cookies a bez cizích skriptů. */
+interface Props { titulek: string; odkaz: string }
+const { titulek, odkaz } = Astro.props;
+---
+<button type="button" class="btn btn--ghost sdilet" data-sdilet data-titulek={titulek} data-odkaz={odkaz}>Sdílet akci</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-sdilet]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const data = { title: b.dataset.titulek, url: b.dataset.odkaz };
+      const puvodni = b.textContent;
+      try {
+        if (navigator.share) await navigator.share(data);
+        else {
+          await navigator.clipboard.writeText(b.dataset.odkaz!);
+          b.textContent = 'Odkaz zkopírován';
+          setTimeout(() => (b.textContent = puvodni), 2500);
+        }
+      } catch {}
+    });
+  });
+</script>
