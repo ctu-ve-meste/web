@@ -3,7 +3,7 @@ title: Zásady ochrany osobních údajů aplikace
 description: Jak aplikace Knižní seznamka a deník zachází s údaji uživatelů.
 ---
 
-<p><strong>Poslední aktualizace:</strong> 10. prosince 2026</p>
+<p><strong>Poslední aktualizace:</strong> 11. prosince 2026</p>
 
 <p>Tyto zásady vysvětlují, jak spolek Čtu ve městě, z.s. („my“) shromažďuje, používá a chrání informace při používání mobilní aplikace Knižní seznamka a deník („Aplikace“).</p>
 
@@ -11,19 +11,19 @@ description: Jak aplikace Knižní seznamka a deník zachází s údaji uživate
 <p>Aplikace nevyžaduje registraci, nezadáváte jméno, e-mail ani telefonní číslo. Na server se nic neodesílá, dokud při prvním spuštění neodsouhlasíte tyto zásady. Pro fungování Aplikace pak zpracováváme:</p>
 <ul>
 <li><strong>Identifikátor zařízení (Device ID):</strong> náhodný anonymní řetězec, který Aplikace vytvoří při prvním spuštění. Najdete ho v Nastavení.</li>
-<li><strong>Vaše polička:</strong> knihy uložené do seznamů Chci číst, Čtu a Přečteno, včetně data přidání.</li>
-<li><strong>Čtenářská série:</strong> délka aktuální série, počet „kapek“ (ochrana série) a datum posledního dne čtení.</li>
-<li><strong>Token pro oznámení (FCM):</strong> technický identifikátor pro doručení push oznámení, pokud je povolíte.</li>
+<li><strong>Vaše polička:</strong> knihy uložené do seznamů Chci číst, Čtu a Přečteno, včetně data přidání a data, kdy jste knihu začali číst a dočetli.</li>
+<li><strong>Čtenářská série:</strong> délka aktuální série, počet „kapek“ (ochrana série) a datum posledního dne čtení. Ukládáme také historii čtení: dny, kdy jste stiskli „Čtu“ (s časem), a dny pokryté kapkou. Slouží k obnovení kalendáře po přeinstalaci a k řazení poličky.</li>
+<li><strong>Token pro oznámení (FCM):</strong> technický identifikátor pro doručení push oznámení, pokud je povolíte. Oznámení posíláme jen na nejnovější token zařízení, neplatné tokeny mažeme.</li>
 <li><strong>Nahlášené chybějící knihy:</strong> text hlášení, Device ID, stav vyřízení a čas vytvoření.</li>
 <li><strong>IP adresa:</strong> jen dočasně v operační paměti serveru kvůli ochraně proti přetížení a útokům (rate limiting). Do databáze ji neukládáme.</li>
 <li><strong>Vyhledávací dotazy:</strong> slouží jen k vyhledání knihy, do databáze se neukládají. Mohou se dočasně objevit v provozních záznamech serveru.</li>
 </ul>
-<p><strong>Co zůstává jen ve vašem telefonu:</strong> historie knižní seznamky (které knihy jste viděli a odmítli), nastavení vzhledu, večerní připomínka čtení (plánuje ji přímo telefon) a vaše poloha.</p>
+<p><strong>Co zůstává jen ve vašem telefonu:</strong> historie knižní seznamky (které knihy jste viděli a odmítli), nastavení vzhledu, večerní připomínka čtení (plánuje ji přímo telefon) vaše poloha a dočasná kopie programu akcí a poličky pro zobrazení bez připojení (uchovává se až 7 dní).</p>
 
 <h2>2. Jak údaje používáme</h2>
 <ul>
 <li>Uložení a synchronizace vaší poličky a čtenářské série.</li>
-<li>Zasílání oznámení o sérii a o festivalu (push oznámení), pokud je povolíte.</li>
+<li>Zasílání oznámení o sérii a o festivalu (push oznámení), pokud je povolíte. Oznámení posíláme jen na nejnovější token zařízení, neplatné tokeny mažeme.</li>
 <li>Anonymní souhrnné statistiky (např. „nejukládanější kniha festivalu“), ze kterých nelze poznat konkrétního uživatele.</li>
 <li>Hledání a opravy chyb v Aplikaci (viz Sentry níže).</li>
 </ul>
@@ -39,6 +39,7 @@ description: Jak aplikace Knižní seznamka a deník zachází s údaji uživate
 <ul>
 <li><strong>Mapy.com (Seznam.cz, a.s.):</strong> mapové dlaždice pro mapu akcí. Telefon si je stahuje přímo, takže služba vidí vaši IP adresu a oblast mapy, kterou si prohlížíte. Vaši polohu ze GPS Aplikace nikam neposílá.</li>
 <li><strong>Firebase Cloud Messaging (Google):</strong> doručování push oznámení.</li>
+<li><strong>Přidání akce do kalendáře:</strong> když o to požádáte, Aplikace otevře odkaz na Google Kalendář v prohlížeči s názvem, časem a místem akce. Google v tu chvíli vidí vaši IP adresu a platí pro něj jeho zásady ochrany soukromí. Sdílení akce nebo knihy probíhá přes nabídku vašeho telefonu a my o něm nic nevíme.</li>
 <li><strong>Zdroje obálek a údajů o knihách</strong> (Kosmas a Euromedia, Národní knihovna ČR, ObalkyKnih.cz, Open Library, Google Books): obálky stahuje náš server a Aplikace je načítá od nás, takže těmto službám nepředáváme vaši IP adresu ani Device ID.</li>
 <li><strong>Obrázky akcí:</strong> pokud je fotka akce zveřejněna na jiném webu (např. u pořadatele), telefon ji stahuje přímo odtud a tento web vidí vaši IP adresu.</li>
 <li><strong>Cloudflare R2 (Cloudflare, Inc.):</strong> úložiště nočních záloh databáze.</li>
@@ -51,7 +52,7 @@ description: Jak aplikace Knižní seznamka a deník zachází s údaji uživate
 <p>IP adresy jsou jen v operační paměti serveru. Provozní záznamy, ve kterých se mohou objevit vyhledávací dotazy, se průběžně automaticky přepisují.</p>
 
 <h2>6. Výmaz dat a vaše práva</h2>
-<p>Svá data můžete kdykoliv smazat přímo v Aplikaci: <strong>Nastavení → Moje data → Smazat moje data</strong>. Tím ze serveru okamžitě a nevratně odstraníme vaši poličku, čtenářskou sérii, token pro oznámení, nahlášené knihy a přihlašovací záznam zařízení. Aplikace se v telefonu vrátí do výchozího stavu. Kopie v zálohách zanikne nejpozději s jejich automatickým smazáním.</p>
+<p>Svá data můžete kdykoliv smazat přímo v Aplikaci: <strong>Nastavení → Moje data → Smazat moje data</strong>. Tím ze serveru okamžitě a nevratně odstraníme vaši poličku, čtenářskou sérii a historii čtení, token pro oznámení, nahlášené knihy a přihlašovací záznam zařízení. Aplikace se v telefonu vrátí do výchozího stavu. Kopie v zálohách zanikne nejpozději s jejich automatickým smazáním.</p>
 <p>Pokud Aplikaci už nemáte, pošlete nám své Device ID (najdete ho v Nastavení) s žádostí o výmaz na e-mail uvedený níže. Bez Device ID nedokážeme data přiřadit, protože o vás nic jiného nevíme. Stejně můžete uplatnit právo na přístup, opravu a omezení zpracování.</p>
 <p>Máte také právo podat stížnost u Úřadu pro ochranu osobních údajů (ÚOOÚ), Pplk. Sochora 27, 170 00 Praha 7, www.uoou.cz.</p>
 
