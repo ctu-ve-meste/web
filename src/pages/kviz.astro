@@ -4,14 +4,14 @@ import SectionHeading from '../components/SectionHeading.astro';
 import { obtiznosti } from '../data/kviz';
 import Turnstile from '../components/Turnstile.astro';
 import { config } from '../config';
-import { url } from '../lib/url';
+import { absUrl, url } from '../lib/url';
 ---
 <BaseLayout
   title="Festivalový kvíz"
   description="Kolik toho víte o festivalu Čtu ve městě? Vyzkoušejte kvíz a získejte titul."
   noindex
 >
-  <section class="container section kviz" data-kviz data-url={config.appsScriptUrl}>
+  <section class="container section kviz" data-kviz data-url={config.appsScriptUrl} data-adresa={absUrl('/kviz/', Astro.site)}>
     <SectionHeading as="h1" label="KVÍZ" spines>Poznáte festival</SectionHeading>
     <div class="kviz__box">
       <script type="application/json" id="kviz-data" set:html={JSON.stringify(obtiznosti)}></script>
@@ -32,13 +32,20 @@ import { url } from '../lib/url';
         <p class="label label--accent" data-stav aria-live="polite"></p>
         <h2 class="kviz__otazka" data-otazka tabindex="-1"></h2>
         <div class="kviz__moznosti" data-moznosti></div>
-        <p class="kviz__vysvetleni" data-vysvetleni aria-live="polite" hidden></p>
+        <div class="kviz__vysvetleni" data-vysvetleni aria-live="polite" hidden>
+          <p data-vysvetleni-text></p>
+          <p class="kviz__zdroj" data-zdroj></p>
+        </div>
         <button class="btn" type="button" data-dalsi hidden>Další</button>
       </div>
 
       <div data-krok="vysledek" hidden>
         <p class="label label--accent" data-skore></p>
-        <h2 class="kviz__titul" data-titul tabindex="-1"></h2>
+        <div class="kviz__koruna-box">
+          <span class="kviz__koruna" data-koruna aria-hidden="true">👑</span>
+          <h2 class="kviz__titul" data-titul tabindex="-1"></h2>
+          <div class="kviz__konfety" data-konfety aria-hidden="true"></div>
+        </div>
         <p class="prose" data-vyzva></p>
         <p class="kviz__tlacitka">
           <button class="btn" type="button" data-znovu>Hrát znovu</button>
@@ -84,19 +91,31 @@ import { url } from '../lib/url';
 <style>
   .kviz__box { max-width: var(--max-w-text); }
   .kviz__volby { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
-  .kviz__volby .btn, .kviz__moznosti button { text-align: left; }
+  .kviz__volby .btn, .kviz__moznosti :global(button) { text-align: left; }
   .kviz__volby small { display: block; font-weight: 400; margin-top: var(--space-1); }
   .kviz__otazka { font-size: var(--fs-h3); margin: var(--space-2) 0 var(--space-4); }
   .kviz__moznosti { display: grid; gap: var(--space-2); }
-  .kviz__moznosti button {
-    font: inherit; color: var(--fg); background: var(--gray-1); border: var(--border);
-    border-radius: var(--radius-card); padding: var(--space-3); cursor: pointer; text-align: left;
+  .kviz__moznosti :global(button) {
+    font: inherit; color: var(--fg); background: var(--gray-1); border: 2px solid #2e2e2e;
+    border-radius: 1.5rem; padding: var(--space-3) var(--space-4); cursor: pointer; text-align: left;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
   }
-  .kviz__moznosti button:hover:not(:disabled) { border-color: var(--accent); }
-  .kviz__moznosti button:focus-visible { outline: var(--focus); outline-offset: 2px; }
-  .kviz__moznosti button.spravne { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-  .kviz__moznosti button.spatne { border-color: var(--white); text-decoration: line-through; }
+  .kviz__moznosti :global(button):hover:not(:disabled) { border-color: var(--accent); }
+  .kviz__moznosti :global(button):focus-visible { outline: var(--focus); outline-offset: 2px; }
+  .kviz__moznosti :global(button).spravne { background: #3ddc84; color: #000; border-color: #3ddc84; font-weight: 700; }
+  .kviz__moznosti :global(button).spatne { background: #ff5a5f; color: #000; border-color: #ff5a5f; }
+  .kviz__moznosti :global(button):disabled:not(.spravne):not(.spatne) { opacity: 0.5; cursor: default; }
   .kviz__vysvetleni { margin: var(--space-4) 0 var(--space-3); color: var(--text-muted); }
+  .kviz__zdroj { font-size: var(--fs-small); font-style: italic; margin-top: var(--space-1); }
+  .kviz__zdroj:empty { display: none; }
+  .kviz__koruna-box { position: relative; }
+  .kviz__koruna { display: none; font-size: 3rem; line-height: 1; }
+  .kviz__koruna-box.korunovan .kviz__koruna { display: block; animation: koruna 1.1s var(--ease) both; }
+  .kviz__konfety { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+  .kviz__konfety :global(i) { position: absolute; top: 0; width: 0.6rem; height: 0.6rem; border-radius: 50%; animation: konfeta 1.6s ease-out both; }
+  @keyframes koruna { 0% { transform: translateY(-2.5rem) rotate(-20deg); opacity: 0; } 60% { transform: translateY(0.3rem) rotate(6deg); opacity: 1; } 100% { transform: none; opacity: 1; } }
+  @keyframes konfeta { 0% { transform: translate(0, 0) scale(0.4); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .kviz__koruna-box.korunovan .kviz__koruna { animation: none; } .kviz__konfety { display: none; } }
   .kviz__titul { font-size: var(--fs-h2); line-height: var(--lh-head); margin: var(--space-2) 0 var(--space-3); }
   .kviz__zapis { margin-top: var(--space-5); padding-top: var(--space-4); border-top: var(--border); }
   .kviz__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -104,13 +123,13 @@ import { url } from '../lib/url';
   .kviz__zebricek { margin-top: var(--space-6); }
   .kviz__zebricek-h { font-size: var(--fs-h3); margin-bottom: var(--space-3); }
   .kviz__zebricek ol { padding-left: var(--space-4); }
-  .kviz__zebricek li { padding: var(--space-1) 0; }
+  .kviz__zebricek :global(li) { padding: var(--space-1) 0; }
   .kviz__tlacitka { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
 </style>
 
 <script>
   import { odeslat } from '../lib/apps-script';
-  type Otazka = { otazka: string; moznosti: string[]; vysvetleni: string };
+  type Otazka = { otazka: string; moznosti: string[]; vysvetleni: string; zdroj?: string };
   type Obtiznost = { nazev: string; tituly: { od: number; titul: string }[]; otazky: Otazka[] };
 
   const kviz = document.querySelector<HTMLElement>('[data-kviz]');
@@ -158,9 +177,9 @@ import { url } from '../lib/url';
           });
           if (m === spravna) body++;
           else b.classList.add('spatne');
-          const v = q('[data-vysvetleni]');
-          v.textContent = (m === spravna ? 'Správně. ' : `Správná odpověď: ${spravna}. `) + ot.vysvetleni;
-          v.hidden = false;
+          q('[data-vysvetleni-text]').textContent = (m === spravna ? 'Správně. ' : 'Tentokrát ne. ') + ot.vysvetleni;
+          q('[data-zdroj]').textContent = ot.zdroj ? `Zdroj: ${ot.zdroj}` : '';
+          q('[data-vysvetleni]').hidden = false;
           dalsi.textContent = i === poradi.length - 1 ? 'Zobrazit výsledek' : 'Další';
           dalsi.hidden = false;
           dalsi.focus();
@@ -179,6 +198,19 @@ import { url } from '../lib/url';
           ? 'Čistý zásah. Troufnete si na Fajnšmekra?'
           : 'Děkujeme, že čtete s námi. Hvězdami jsou čtenáři.';
       q('[data-kopirovano]').textContent = '';
+      const box = q('[data-koruna]').parentElement!;
+      const konfety = q('[data-konfety]');
+      konfety.replaceChildren();
+      box.classList.toggle('korunovan', titul === o.tituly[o.tituly.length - 1].titul);
+      if (box.classList.contains('korunovan')) {
+        const barvy = ['#ffe95a', '#7feaff', '#abff93', '#dac1ff'];
+        for (let k = 0; k < 24; k++) {
+          const c = document.createElement('i');
+          const uhel = (Math.PI * 2 * k) / 24;
+          c.style.cssText = `left:3rem;background:${barvy[k % 4]};--dx:${Math.cos(uhel) * (90 + (k % 3) * 40)}px;--dy:${Math.sin(uhel) * (70 + (k % 3) * 30)}px;animation-delay:${0.5 + (k % 4) * 0.05}s`;
+          konfety.append(c);
+        }
+      }
       const zapis = kviz.querySelector<HTMLFormElement>('[data-zapis]');
       if (zapis) {
         zapis.hidden = klic !== 'znalec';
@@ -244,7 +276,7 @@ import { url } from '../lib/url';
     });
     q('[data-znovu]').addEventListener('click', () => ukaz('vyber'));
     q('[data-kopirovat]').addEventListener('click', async () => {
-      const text = `Festivalový kvíz Čtu ve městě (${o.nazev}): ${body} z ${poradi.length}, titul „${titul}“. ${location.href}`;
+      const text = `Festivalový kvíz Čtu ve městě (${o.nazev}): ${body} z ${poradi.length}, titul „${titul}“. ${kviz.dataset.adresa}`;
       try {
         await navigator.clipboard.writeText(text);
         q('[data-kopirovano]').textContent = 'Zkopírováno, můžete vložit do příspěvku.';

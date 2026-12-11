@@ -7,6 +7,8 @@ export interface Otazka {
   otazka: string;
   moznosti: [string, string, string, string];
   vysvetleni: string;
+  /** Zdroj (nepovinný), ukáže se malým kurzívním písmem. */
+  zdroj?: string;
 }
 
 export const obtiznosti = {
@@ -22,7 +24,7 @@ export const obtiznosti = {
     otazky: [
       {
         otazka: 'Kterou linkou jel Čtu si v autobusi?',
-        moznosti: ['301', '12', '8', '14'],
+        moznosti: ['301', '303', '308', '314'],
         vysvetleni: 'Čtenářská jízda z Místku do Frýdku a zpět, 5. září 2024.',
       },
       {
@@ -41,11 +43,6 @@ export const obtiznosti = {
         vysvetleni: 'Devět čtenářů, kteří vás měli nadchnout pro čtení.',
       },
       {
-        otazka: 'Kdy se koná Kafe&kniha?',
-        moznosti: ['První neděli v měsíci', 'Každý pátek', 'Poslední sobotu v měsíci', 'Jen v září'],
-        vysvetleni: 'Pokaždé v jiné kavárně.',
-      },
-      {
         otazka: 'Na kterém místě se v dubnu 2025 četlo a recitovalo Lysé hoře?',
         moznosti: ['Na Modré lávce přes Ostravici', 'Na vrcholu Lysé hory', 'Na hrázi přehrady Olešná', 'U rozhledny v Chlebovicích'],
         vysvetleni: 'Lávka se na chvíli stala mostem mezi lidmi, příběhy a horami.',
@@ -53,17 +50,24 @@ export const obtiznosti = {
       {
         otazka: 'Kolik firem se podle článku televize POLAR těsně před prvním festivalem rozhodlo iniciativu podpořit?',
         moznosti: ['Tři', 'Čtyři', 'Pět', 'Žádná'],
-        vysvetleni: 'Tři firmy, plakáty zdarma vytiskla i tiskárna.',
+        vysvetleni: 'Přihlásilo se i 30 dobrovolníků a tiskárna nabídla plakáty zdarma.',
+        zdroj: 'televize POLAR, 3. 9. 2024',
       },
       {
         otazka: 'Kolik knih se podle Jana Bechera rozdalo při Knihkupectví snů?',
         moznosti: ['Přibližně 2 500', 'Přibližně 1 800', 'Přibližně 2 000', 'Přibližně 3 500'],
-        vysvetleni: 'Rozhovor pro časopis Čtenář, 2025.',
+        vysvetleni: 'Akce byla plánovaná na týden, skončila po třech dnech.',
+        zdroj: 'rozhovor s Janem Becherem, časopis Čtenář, 2025',
       },
       {
         otazka: 'Jak se jmenovala kapela, která měla hrát na afterparty švédské akce Kaffe och en bok v Göteborgu?',
         moznosti: ['Bubbly', 'Little Dragon', 'The Radio Dept.', 'Makthaverskan'],
         vysvetleni: 'Dvě hodiny čtení v kavárně Kaffe Kid a pak živá hudba.',
+      },
+      {
+        otazka: 'U čeho se v Tišnově v září 2026 četlo při akci Čtu z Havla?',
+        moznosti: ['U Lavičky Václava Havla', 'U tišnovského nádraží', 'U kašny na náměstí', 'U zámku'],
+        vysvetleni: 'Společně jsme si připomněli 90. výročí narození Václava Havla.',
       },
       {
         otazka: 'V které zahradě v Tišnově se v roce 2025 konalo Čtení s výhledem?',
@@ -96,6 +100,7 @@ export const obtiznosti = {
         otazka: 'Kterého regionálního spisovatele propagovala obec Staříč v pozvánce na festival?',
         moznosti: ['Václava Vijačku', 'Vojtěcha Martínka', 'Františka Sokola Tůmu', 'Jožu Vochalu'],
         vysvetleni: 'Pozvánka seznamovala spoluobčany s osobou a dílem Václava Vijačky (1901–1981).',
+        zdroj: 'pozvánka obce Staříč',
       },
       {
         otazka: 'Které pořadí akcí z let 2024 a 2025 je správně, od nejstarší po nejnovější?',
@@ -131,11 +136,13 @@ export const obtiznosti = {
         otazka: 'Jakou méně známou knihu Václava Havla nabídla Městská knihovna Tišnov k vypůjčení při akci Čtu Havla?',
         moznosti: ['Pižďuchy', 'Zahradní slavnost', 'Anděl strážný', 'Prosím stručně'],
         vysvetleni: 'Dopisy Olze se četly na místě, k vypůjčení byly i Pižďuchy.',
+        zdroj: 'Městská knihovna Tišnov',
       },
       {
         otazka: 'Který historik měl podle Jana Bechera přednášet na akci Šalom Šabat v roce 2025?',
         moznosti: ['Daniel Baránek', 'Petr Brod', 'Michal Frankl', 'Pavel Kocman'],
         vysvetleni: 'Přednáška o historii Židů na Frýdecko-Místecku u bývalé synagogy.',
+        zdroj: 'časopis Čtenář, 2025',
       },
       {
         otazka: 'Jak měla podle původního plánu vypadat akce Čtu si na Riviéře?',
@@ -146,6 +153,7 @@ export const obtiznosti = {
           'Letní kino s promítáním moře',
         ],
         vysvetleni: 'Lidé měli přijít s knihou, v plavkách a s ručníkem.',
+        zdroj: 'časopis Čtenář, 2025',
       },
       {
         otazka: 'Co se v září 2026 symbolicky vrátilo na fasádu bývalého místeckého sirotčince?',
