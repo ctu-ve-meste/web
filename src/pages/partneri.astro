@@ -14,6 +14,8 @@ const { Content } = await render(stranka);
     <SectionHeading as="h1" label="PARTNEŘI" spines>Děkujeme</SectionHeading>
     <div class="prose"><Content /></div>
     <PartneriSeznam />
+    <p class="label muted">Děkujeme také</p>
+    <PartneriSeznam podekovani />
     <p class="lead">Chcete se stát také partnerem? Ozvěte se nám.</p>
     <p><a class="btn" href={url(`/kontakt/?tema=${encodeURIComponent('Partnerství a podpora')}`)}>Chci vás podpořit</a></p>
     <p class="muted">E-mail: <Kopirovat text={config.email} odkaz={`mailto:${config.email}?subject=Chci vás podpořit`} /></p>

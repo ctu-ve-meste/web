@@ -163,6 +163,8 @@ const partneri = defineCollection({
       poradi: z.number().default(100),
       /** Pivní/alkoholové značky: neukazovat na úvodu ani u dětských akcí. */
       proDospele: z.boolean().default(false),
+      /** true = není partner, ale poděkování (jen text v sekci „Děkujeme také“). */
+      podekovani: z.boolean().default(false),
     }),
 });
 

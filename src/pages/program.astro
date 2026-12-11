@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TextPanel from '../components/TextPanel.astro';
+import KdyKdeKolik from '../components/KdyKdeKolik.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import EventCard from '../components/EventCard.astro';
 import { vsechnyAkce, chronologicky } from '../lib/akce';
@@ -23,7 +24,7 @@ for (const a of akce) {
 <BaseLayout title={`Program ${r.rok}`} description={`Program ${r.cislo}. ročníku festivalu Čtu ve městě ${r.rok}.`}>
   <section class="container section">
     <SectionHeading as="h1" label={`${r.cislo}. ROČNÍK · ${r.rok}`} spines>Program</SectionHeading>
-    {r.od && <p class="lead">{rozsah(r.od, r.do)}</p>}
+    <KdyKdeKolik />
 
     {akce.length === 0 ? (
       <TextPanel fotka={fotka}>

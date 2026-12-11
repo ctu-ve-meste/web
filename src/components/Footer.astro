@@ -15,7 +15,7 @@ const rok = new Date().getFullYear();
       <nav aria-label={s.nadpis}>
         <p class="label">{s.nadpis}</p>
         <ul>
-          {s.odkazy.map((o) => <li><a href={url(o.href)}>{o.text}</a></li>)}
+          {s.odkazy.filter((o) => !('skryteBezKafe' in o) || config.kafeAKniha).map((o) => <li><a href={url(o.href)}>{o.text}</a></li>)}
         </ul>
       </nav>
     ))}

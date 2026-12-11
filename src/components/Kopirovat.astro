@@ -27,7 +27,7 @@ const { text, popis = 'Zkopírovat', odkaz, velky = false, jenTlacitko = false }
 
 <style>
   .kop { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
-  .kop__text { overflow-wrap: anywhere; }
+  .kop__text { overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 44px; }
   .kop--velky .kop__text { font-family: var(--font-head); font-weight: 700; font-size: var(--fs-h3); }
   .kop__btn {
     font-family: var(--font-head);
@@ -38,7 +38,8 @@ const { text, popis = 'Zkopírovat', odkaz, velky = false, jenTlacitko = false }
     border: 1px solid var(--gray-3);
     border-radius: 999px;
     padding: 0.4em 0.9em;
-    min-height: 36px;
+    min-height: 44px;
+    min-width: 44px;
     cursor: pointer;
   }
   .kop__btn:hover { border-color: var(--accent); color: var(--accent); }

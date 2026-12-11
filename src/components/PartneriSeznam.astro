@@ -5,8 +5,15 @@
  */
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
-const partneri = (await getCollection('partneri')).sort((a, b) => a.data.poradi - b.data.poradi);
+interface Props { podekovani?: boolean }
+const { podekovani = false } = Astro.props;
+const partneri = (await getCollection('partneri')).filter((p) => p.data.podekovani === podekovani).sort((a, b) => a.data.poradi - b.data.poradi);
 ---
+{podekovani ? (
+<ul class="podekovani" role="list">
+  {partneri.map((p) => <li>{p.data.url ? <a href={p.data.url} rel="noopener">{p.data.nazev}</a> : p.data.nazev}</li>)}
+</ul>
+) : (
 <ul class="partneri" role="list">
   {partneri.map((p) => (
     <li>
@@ -16,8 +23,11 @@ const partneri = (await getCollection('partneri')).sort((a, b) => a.data.poradi 
     </li>
   ))}
 </ul>
+)}
 
 <style>
+  .podekovani { list-style: none; padding: 0; margin: var(--space-3) 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+  .podekovani a { display: inline-flex; align-items: center; min-height: 44px; }
   .partneri { list-style: none; padding: 0; margin: var(--space-5) 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
   .partneri a { display: flex; align-items: center; justify-content: center; min-height: 7rem; padding: var(--space-3); border: var(--border); border-radius: var(--radius-card); background: var(--gray-1); text-align: center; font-family: var(--font-head); font-weight: 700; text-decoration: none; }
   .partneri a.s-logem { background: #fff; }

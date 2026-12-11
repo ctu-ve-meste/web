@@ -6,6 +6,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import EventCard from '../components/EventCard.astro';
 import { vsechnyAkce, nadchazejici } from '../lib/akce';
 import { url } from '../lib/url';
+import { config } from '../config';
 const s = (await getEntry('stranky', 'kafe-a-kniha'))!;
 const { Content } = await render(s);
 const kafe2026 = (await getEntry('akce', 'kafe-a-kniha-2026'))!;
@@ -14,7 +15,7 @@ const vse = (await vsechnyAkce()).filter((a) => a.data.typ === 'kafe-a-kniha' ||
 const budouci = nadchazejici(vse);
 const probehle = vse.filter((a) => !budouci.includes(a));
 ---
-<BaseLayout title={s.data.title} description={s.data.description}>
+<BaseLayout title={s.data.title} description={s.data.description} noindex={!config.kafeAKniha}>
   <section class="container section">
     <SectionHeading as="h1" label="KAFE&KNIHA" spines>Kniha, kafe a zákusek</SectionHeading>
     <TextPanel fotka={fotka}>
@@ -27,11 +28,13 @@ const probehle = vse.filter((a) => !budouci.includes(a));
   </section>
 
   <section class="container section">
-    <SectionHeading label="NEJBLIŽŠÍ TERMÍN">{budouci.length ? 'Přijďte si počíst' : 'Další termín brzy'}</SectionHeading>
+    <SectionHeading label="NEJBLIŽŠÍ TERMÍN">{budouci.length ? 'Přijďte si počíst' : 'Příště první neděli v měsíci'}</SectionHeading>
     {budouci.length ? (
       <ul class="grid-cards" role="list">{budouci.map((a) => <li><EventCard akce={a} /></li>)}</ul>
     ) : (
       <div class="prose">
+        <p>Kafe&kniha bývá první neděli v měsíci, pokaždé v jiné kavárně. Kde se sejdeme příště, zveřejníme vždy s předstihem.</p>
+        <!-- TODO: doplnit konkrétní příští termín a kavárnu, až budou jisté. -->
         <p>Přihlaste se k newsletteru nebo sledujte Instagram, dáme vám vědět, kde se sejdeme příště.</p>
         <p><a class="btn" href={url('/newsletter/')}>Přihlásit se k newsletteru</a></p>
       </div>

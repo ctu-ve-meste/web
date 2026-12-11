@@ -20,6 +20,7 @@
   nazev: grafický designér Marek Vlček
   url: https://www.marekvlcek.cz
   poradi: 4
+  podekovani: true
 - id: japa-sport
   nazev: JAPA Sport
   url: https://www.japasport.cz
@@ -29,6 +30,7 @@
   nazev: Café Lu
   url: https://www.dvorekkorek.cz/korek
   poradi: 6
+  podekovani: true
 - id: moraviarent
   nazev: Půjčovna dodávek MORAVIARENT
   url: https://www.moraviarent.cz
