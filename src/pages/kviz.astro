@@ -1,0 +1,290 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { obtiznosti } from '../data/kviz';
+import Turnstile from '../components/Turnstile.astro';
+import { config } from '../config';
+import { absUrl, url } from '../lib/url';
+---
+<BaseLayout
+  title="Festivalový kvíz"
+  description="Kolik toho víte o festivalu Čtu ve městě? Vyzkoušejte kvíz a získejte titul."
+  noindex
+>
+  <section class="container section kviz" data-kviz data-url={config.appsScriptUrl} data-adresa={absUrl('/kviz/', Astro.site)}>
+    <SectionHeading as="h1" label="KVÍZ" spines>Poznáte festival</SectionHeading>
+    <div class="kviz__box">
+      <script type="application/json" id="kviz-data" set:html={JSON.stringify(obtiznosti)}></script>
+
+      <div data-krok="vyber">
+        <p class="prose lead">Kolik toho víte o festivalu? Vyberte si obtížnost. Odpovědi se nikam neodesílají ani neukládají.</p>
+        <div class="kviz__volby">
+          {Object.entries(obtiznosti).map(([klic, o]) => (
+            <button class="btn" type="button" data-start={klic}>
+              {o.nazev}
+              <small>{o.popis}</small>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div data-krok="hra" hidden>
+        <p class="label label--accent" data-stav aria-live="polite"></p>
+        <h2 class="kviz__otazka" data-otazka tabindex="-1"></h2>
+        <div class="kviz__moznosti" data-moznosti></div>
+        <div class="kviz__vysvetleni" data-vysvetleni aria-live="polite" hidden>
+          <p data-vysvetleni-text></p>
+          <p class="kviz__zdroj" data-zdroj></p>
+        </div>
+        <button class="btn" type="button" data-dalsi hidden>Další</button>
+      </div>
+
+      <div data-krok="vysledek" hidden>
+        <p class="label label--accent" data-skore></p>
+        <div class="kviz__koruna-box">
+          <svg class="kviz__koruna" data-koruna aria-hidden="true" viewBox="0 0 64 44" width="72" height="50"><path fill="var(--accent)" d="M4 40 0 8l16 14L32 0l16 22L64 8l-4 32z"/><path fill="#000" fill-opacity=".25" d="M4 34h56v6H4z"/></svg>
+          <h2 class="kviz__titul" data-titul tabindex="-1"></h2>
+          <div class="kviz__konfety" data-konfety aria-hidden="true"></div>
+        </div>
+        <p class="prose" data-vyzva></p>
+        <p class="kviz__tlacitka">
+          <button class="btn" type="button" data-znovu>Hrát znovu</button>
+          <button class="btn btn--ghost" type="button" data-kopirovat>Zkopírovat výsledek</button>
+          <a class="btn btn--ghost" href={url('/akce/')}>Podívat se na akce</a>
+        </p>
+        <p class="muted" data-kopirovano aria-live="polite"></p>
+
+        {config.appsScriptUrl && (
+          <form class="kviz__zapis" data-zapis hidden novalidate>
+            <h3>Chcete se objevit v žebříčku?</h3>
+            <div class="field">
+              <label for="kz-prezdivka">Přezdívka <span class="muted">(2 až 20 znaků)</span></label>
+              <input class="input" id="kz-prezdivka" name="prezdivka" type="text" maxlength="20" autocomplete="off" required />
+            </div>
+            <div class="kviz__hp" aria-hidden="true">
+              <label for="kz-web">Nevyplňujte</label>
+              <input id="kz-web" name="web" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <label class="check">
+              <input type="checkbox" id="kz-souhlas" name="souhlas" required value="Souhlasím se zveřejněním přezdívky a skóre v žebříčku." />
+              <span>Souhlasím se zveřejněním přezdívky a skóre v žebříčku. Nepište celé jméno (<a href={url('/ochrana-osobnich-udaju/')}>zásady</a>).</span>
+            </label>
+            <Turnstile />
+            <p><button class="btn" type="submit">Přidat do žebříčku</button></p>
+            <p class="kviz__stav" data-zapis-stav role="status" aria-live="polite"></p>
+          </form>
+        )}
+      </div>
+
+      {config.appsScriptUrl && (
+        <div class="kviz__zebricek" data-zebricek-box hidden>
+          <h2 class="kviz__zebricek-h">Žebříček Fajnšmekrů</h2>
+          <ol data-zebricek></ol>
+        </div>
+      )}
+
+      <noscript><p class="muted">Kvíz potřebuje zapnutý JavaScript.</p></noscript>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .kviz__box { max-width: var(--max-w-text); }
+  .kviz__volby { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+  .kviz__volby .btn, .kviz__moznosti :global(button) { text-align: left; }
+  .kviz__volby small { display: block; font-weight: 400; margin-top: var(--space-1); }
+  .kviz__otazka { font-size: var(--fs-h3); margin: var(--space-2) 0 var(--space-4); }
+  .kviz__moznosti { display: grid; gap: var(--space-2); }
+  .kviz__moznosti :global(button) {
+    font: inherit; color: var(--fg); background: var(--gray-1); border: 2px solid #2e2e2e;
+    border-radius: 1.5rem; padding: var(--space-3) var(--space-4); cursor: pointer; text-align: left;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .kviz__moznosti :global(button):hover:not(:disabled) { border-color: var(--accent); }
+  .kviz__moznosti :global(button):focus-visible { outline: var(--focus); outline-offset: 2px; }
+  .kviz__moznosti :global(button).spravne { background: #3ddc84; color: #000; border-color: #3ddc84; font-weight: 700; }
+  .kviz__moznosti :global(button).spatne { background: #ff5a5f; color: #000; border-color: #ff5a5f; }
+  .kviz__moznosti :global(button):disabled:not(.spravne):not(.spatne) { opacity: 0.5; cursor: default; }
+  .kviz__vysvetleni { margin: var(--space-4) 0 var(--space-3); color: var(--text-muted); }
+  .kviz__zdroj { font-size: var(--fs-small); font-style: italic; margin-top: var(--space-1); }
+  .kviz__zdroj:empty { display: none; }
+  .kviz__koruna-box { position: relative; }
+  .kviz__koruna { display: none; margin-bottom: var(--space-2); }
+  .kviz__koruna-box.korunovan .kviz__koruna { display: block; animation: koruna 1.1s var(--ease) both; }
+  .kviz__konfety { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+  .kviz__konfety :global(i) { position: absolute; top: 0; width: 0.35rem; height: 0.8rem; border-radius: 1px; animation: konfeta 1.6s ease-out both; }
+  @keyframes koruna { 0% { transform: translateY(-2.5rem) rotate(-20deg); opacity: 0; } 60% { transform: translateY(0.3rem) rotate(6deg); opacity: 1; } 100% { transform: none; opacity: 1; } }
+  @keyframes konfeta { 0% { transform: translate(0, 0) scale(0.4); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) rotate(360deg) scale(1); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .kviz__koruna-box.korunovan .kviz__koruna { animation: none; } .kviz__konfety { display: none; } }
+  .kviz__titul { font-size: var(--fs-h2); line-height: var(--lh-head); margin: var(--space-2) 0 var(--space-3); }
+  .kviz__zapis { margin-top: var(--space-5); padding-top: var(--space-4); border-top: var(--border); }
+  .kviz__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .kviz__stav { min-height: 1.5em; font-family: var(--font-head); font-weight: 700; }
+  .kviz__zebricek { margin-top: var(--space-6); }
+  .kviz__zebricek-h { font-size: var(--fs-h3); margin-bottom: var(--space-3); }
+  .kviz__zebricek ol { padding-left: var(--space-4); }
+  .kviz__zebricek :global(li) { padding: var(--space-1) 0; }
+  .kviz__tlacitka { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+</style>
+
+<script>
+  import { odeslat } from '../lib/apps-script';
+  type Otazka = { otazka: string; moznosti: string[]; vysvetleni: string; zdroj?: string };
+  type Obtiznost = { nazev: string; tituly: { od: number; titul: string }[]; otazky: Otazka[] };
+
+  const kviz = document.querySelector<HTMLElement>('[data-kviz]');
+  if (kviz) {
+    const data: Record<string, Obtiznost> = JSON.parse(document.getElementById('kviz-data')!.textContent!);
+    const q = <T extends HTMLElement>(s: string) => kviz.querySelector<T>(s)!;
+    const kroky = { vyber: q('[data-krok=vyber]'), hra: q('[data-krok=hra]'), vysledek: q('[data-krok=vysledek]') };
+    const ukaz = (k: keyof typeof kroky) => {
+      for (const [n, el] of Object.entries(kroky)) el.hidden = n !== k;
+    };
+    const zamichej = <T,>(a: T[]) => {
+      const b = [...a];
+      for (let i = b.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [b[i], b[j]] = [b[j], b[i]];
+      }
+      return b;
+    };
+
+    let o: Obtiznost, klic = '', poradi: Otazka[], i = 0, body = 0, titul = '', zacatek = 0;
+    const urlAppu = kviz.dataset.url;
+    const dalsi = q<HTMLButtonElement>('[data-dalsi]');
+
+    const zobraz = () => {
+      const ot = poradi[i];
+      q('[data-stav]').textContent = `Otázka ${i + 1} z ${poradi.length}`;
+      const h = q('[data-otazka]');
+      h.textContent = ot.otazka;
+      const box = q('[data-moznosti]');
+      box.replaceChildren();
+      q('[data-vysvetleni]').hidden = true;
+      dalsi.hidden = true;
+      const spravna = ot.moznosti[0];
+      for (const m of zamichej(ot.moznosti)) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = m;
+        b.addEventListener('click', () => {
+          if (b.dataset.hotovo) return;
+          const tlacitka = [...box.querySelectorAll('button')];
+          tlacitka.forEach((t) => {
+            t.dataset.hotovo = '1';
+            t.disabled = true;
+            if (t.textContent === spravna) t.classList.add('spravne');
+          });
+          if (m === spravna) body++;
+          else b.classList.add('spatne');
+          q('[data-vysvetleni-text]').textContent = (m === spravna ? 'Správně. ' : 'Tentokrát ne. ') + ot.vysvetleni;
+          q('[data-zdroj]').textContent = ot.zdroj ? `Zdroj: ${ot.zdroj}` : '';
+          q('[data-vysvetleni]').hidden = false;
+          dalsi.textContent = i === poradi.length - 1 ? 'Zobrazit výsledek' : 'Další';
+          dalsi.hidden = false;
+          dalsi.focus({ preventScroll: true });
+          dalsi.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        });
+        box.append(b);
+      }
+      h.focus({ preventScroll: true });
+      if (i > 0 && kviz.getBoundingClientRect().top < 0) kviz.scrollIntoView({ block: 'start' });
+    };
+
+    const vysledek = () => {
+      titul = [...o.tituly].reverse().find((t) => body >= t.od)!.titul;
+      q('[data-skore]').textContent = `${o.nazev}: ${body} z ${poradi.length}`;
+      q('[data-titul]').textContent = titul;
+      q('[data-vyzva]').textContent =
+        body === poradi.length && o !== data.znalec
+          ? 'Čistý zásah. Troufnete si na Fajnšmekra?'
+          : 'Děkujeme, že čtete s námi. Hvězdami jsou čtenáři.';
+      q('[data-kopirovano]').textContent = '';
+      const box = q('[data-koruna]').parentElement!;
+      const konfety = q('[data-konfety]');
+      konfety.replaceChildren();
+      box.classList.toggle('korunovan', titul === o.tituly[o.tituly.length - 1].titul);
+      if (box.classList.contains('korunovan')) {
+        const barvy = ['#ffe95a', '#7feaff', '#abff93', '#dac1ff'];
+        for (let k = 0; k < 24; k++) {
+          const c = document.createElement('i');
+          const uhel = (Math.PI * 2 * k) / 24;
+          c.style.cssText = `left:3rem;transform:rotate(${k * 37}deg);background:${barvy[k % 4]};--dx:${Math.cos(uhel) * (90 + (k % 3) * 40)}px;--dy:${Math.sin(uhel) * (70 + (k % 3) * 30)}px;animation-delay:${0.5 + (k % 4) * 0.05}s`;
+          konfety.append(c);
+        }
+      }
+      const zapis = kviz.querySelector<HTMLFormElement>('[data-zapis]');
+      if (zapis) {
+        zapis.hidden = klic !== 'znalec';
+        zapis.querySelector('button')!.disabled = false;
+        q('[data-zapis-stav]').textContent = '';
+      }
+      ukaz('vysledek');
+      q('[data-titul]').focus();
+    };
+
+    kviz.querySelectorAll<HTMLButtonElement>('[data-start]').forEach((b) =>
+      b.addEventListener('click', () => {
+        klic = b.dataset.start!;
+        o = data[klic];
+        zacatek = Date.now();
+        poradi = zamichej(o.otazky);
+        i = 0;
+        body = 0;
+        ukaz('hra');
+        zobraz();
+      }),
+    );
+    dalsi.addEventListener('click', () => (++i < poradi.length ? zobraz() : vysledek()));
+    const nactiZebricek = async () => {
+      if (!urlAppu) return;
+      try {
+        const r = (await odeslat(urlAppu, { akce: 'kviz-zebricek' })) as { ok: boolean; zebricek?: { prezdivka: string; skore: number }[] };
+        if (!r.ok || !r.zebricek?.length) return;
+        const ol = q('[data-zebricek]');
+        ol.replaceChildren(...r.zebricek.map((z) => {
+          const li = document.createElement('li');
+          li.textContent = `${z.prezdivka}: ${z.skore} z 10`;
+          return li;
+        }));
+        q('[data-zebricek-box]').hidden = false;
+      } catch { /* žebříček je bonus, bez něj kvíz funguje */ }
+    };
+    nactiZebricek();
+    kviz.querySelector<HTMLFormElement>('[data-zapis]')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.currentTarget as HTMLFormElement;
+      const fd = new FormData(f);
+      const stav = q('[data-zapis-stav]');
+      const prezdivka = String(fd.get('prezdivka') ?? '').trim();
+      if (prezdivka.length < 2 || prezdivka.length > 20) { stav.textContent = 'Přezdívka má mít 2 až 20 znaků.'; return; }
+      if (!fd.get('souhlas')) { stav.textContent = 'Potřebujeme váš souhlas se zveřejněním.'; return; }
+      const btn = f.querySelector('button')!;
+      btn.disabled = true;
+      stav.textContent = 'Odesíláme…';
+      try {
+        const r = await odeslat(urlAppu!, {
+          akce: 'kviz-skore', prezdivka, skore: body, obtiznost: klic, souhlas: fd.get('souhlas'),
+          web: fd.get('web') ?? '', cas: Date.now() - zacatek, captcha: fd.get('cf-turnstile-response') ?? '',
+        });
+        stav.textContent = r.ok ? 'Hotovo, žebříček se obnoví během pár minut.' : r.zprava ?? 'Něco se nepovedlo.';
+        if (!r.ok) btn.disabled = false;
+      } catch {
+        stav.textContent = 'Něco se nepovedlo, zkuste to prosím později.';
+        btn.disabled = false;
+      } finally {
+        (window as unknown as { turnstile?: { reset(): void } }).turnstile?.reset();
+      }
+    });
+    q('[data-znovu]').addEventListener('click', () => ukaz('vyber'));
+    q('[data-kopirovat]').addEventListener('click', async () => {
+      const text = `Festivalový kvíz Čtu ve městě (${o.nazev}): ${body} z ${poradi.length}, titul „${titul}“. ${kviz.dataset.adresa}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        q('[data-kopirovano]').textContent = 'Zkopírováno, můžete vložit do příspěvku.';
+      } catch {
+        q('[data-kopirovano]').textContent = text;
+      }
+    });
+  }
+</script>
