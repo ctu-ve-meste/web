@@ -3,7 +3,7 @@ title: Podmínky použití aplikace
 description: Podmínky použití mobilní aplikace Knižní seznamka a deník.
 ---
 
-<p><strong>Poslední aktualizace:</strong> 10. prosince 2026</p>
+<p><strong>Poslední aktualizace:</strong> 11. prosince 2026</p>
 
 <p>Tyto Podmínky použití ("Podmínky") upravují váš přístup a používání mobilní aplikace Čtu ve městě ("Aplikace"), kterou provozuje spolek <strong>Čtu ve městě, z.s.</strong> Používáním Aplikace s těmito Podmínkami souhlasíte.</p>
 
