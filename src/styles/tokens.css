@@ -57,7 +57,7 @@
   --border: 1px solid #2e2e2e;
   --header-h: 4rem;
 
-  --focus: 3px solid var(--accent);
+  --focus: 3px solid var(--white); /* bílý kroužek s černou mezerou: vidět i na žlutém tlačítku */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 

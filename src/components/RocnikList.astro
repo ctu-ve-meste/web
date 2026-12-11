@@ -25,6 +25,7 @@ const rocniky = (await vsechnyRocniky()).reverse();
   .rocnik-list li { display: flex; gap: var(--space-3); align-items: center; padding-block: var(--space-3); border-bottom: var(--border); }
   .rocnik-list__dot { width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--rocnik); flex: none; }
   .rocnik-list__nazev { display: block; font-family: var(--font-head); font-weight: 700; font-size: var(--fs-h3); color: var(--rocnik); text-decoration: none; }
+  a.rocnik-list__nazev { padding-block: 0.4rem; min-height: 44px; box-sizing: border-box; }
   a.rocnik-list__nazev:hover { text-decoration: underline; }
   .rocnik-list__perex { display: block; font-size: var(--fs-small); }
 </style>

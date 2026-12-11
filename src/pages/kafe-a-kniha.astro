@@ -27,11 +27,13 @@ const probehle = vse.filter((a) => !budouci.includes(a));
   </section>
 
   <section class="container section">
-    <SectionHeading label="NEJBLIŽŠÍ TERMÍN">{budouci.length ? 'Přijďte si počíst' : 'Další termín brzy'}</SectionHeading>
+    <SectionHeading label="NEJBLIŽŠÍ TERMÍN">{budouci.length ? 'Přijďte si počíst' : 'Příště první neděli v měsíci'}</SectionHeading>
     {budouci.length ? (
       <ul class="grid-cards" role="list">{budouci.map((a) => <li><EventCard akce={a} /></li>)}</ul>
     ) : (
       <div class="prose">
+        <p>Kafe&kniha bývá první neděli v měsíci, pokaždé v jiné kavárně. Kde se sejdeme příště, zveřejníme vždy s předstihem.</p>
+        <!-- TODO: doplnit konkrétní příští termín a kavárnu, až budou jisté. -->
         <p>Přihlaste se k newsletteru nebo sledujte Instagram, dáme vám vědět, kde se sejdeme příště.</p>
         <p><a class="btn" href={url('/newsletter/')}>Přihlásit se k newsletteru</a></p>
       </div>

@@ -6,6 +6,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import EventCard from '../components/EventCard.astro';
 import BookSpines from '../components/BookSpines.astro';
 import BigNumber from '../components/BigNumber.astro';
+import KdyKdeKolik from '../components/KdyKdeKolik.astro';
 import RocnikList from '../components/RocnikList.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import PartneriSeznam from '../components/PartneriSeznam.astro';
@@ -45,6 +46,7 @@ const velkaFotka = sFotkou?.data.fotky[0];
         )}
         <a class="btn btn--ghost" href={url('/akce/')}>Co jsme už přečetli</a>
       </p>
+      <KdyKdeKolik />
     </div>
   </section>
 
@@ -108,9 +110,11 @@ const velkaFotka = sFotkou?.data.fotky[0];
   .hero__inner { position: relative; padding-block: var(--space-5) var(--space-6); }
   .hero__status { display: flex; align-items: center; gap: var(--space-2); }
   .hero__dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--accent); flex: none; }
+  .hero__inner :global(.kkk) { margin-top: var(--space-5); margin-bottom: 0; }
   .hero__title { max-width: 14ch; }
   .hero__cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
   .velka-fotka { margin: 0; }
+  .velka-fotka :global(picture), .velka-fotka { overflow: clip; } /* paralax fotky (scale 1.08) nesmí rozšířit stránku */
   .velka-fotka :global(img) { width: 100%; height: min(80vh, 56rem); object-fit: cover; }
   .velka-fotka figcaption { padding-top: var(--space-2); }
   .small { font-size: var(--fs-small); }

@@ -1,0 +1,30 @@
+---
+/**
+ * Blok „Kdy · Kde · Kolik“ pro úvod a Program. Jen ověřená fakta:
+ * termín bereme z ročníku, místo je domovské město festivalu, akce jsou zdarma.
+ * TODO: doplnit další města 4. ročníku, až je tým oficiálně oznámí.
+ */
+import { aktualniRocnik } from '../lib/rocniky';
+import { rozsah } from '../lib/datum';
+const r = (await aktualniRocnik()).data;
+---
+<dl class="kkk" aria-label="Kdy, kde a kolik">
+  <div>
+    <dt class="label">Kdy</dt>
+    <dd>{r.od ? rozsah(r.od, r.do) : 'Termín brzy oznámíme'}</dd>
+  </div>
+  <div>
+    <dt class="label">Kde</dt>
+    <dd>Frýdek-Místek</dd>
+  </div>
+  <div>
+    <dt class="label">Kolik</dt>
+    <dd>Zdarma</dd>
+  </div>
+</dl>
+
+<style>
+  .kkk { display: grid; gap: var(--space-3) var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); margin: 0 0 var(--space-5); padding-block: var(--space-3); border-block: var(--border); }
+  .kkk dt { color: var(--accent); }
+  .kkk dd { margin: 0; font-family: var(--font-head); font-weight: 700; font-size: var(--fs-h3); }
+</style>

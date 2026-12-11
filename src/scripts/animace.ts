@@ -5,6 +5,9 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+// Třída .js na <html>: stránka je bez JS (nebo než se JS načte) vždy celá vidět.
+document.documentElement.classList.add('js');
+
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   gsap.registerPlugin(ScrollTrigger);
   const q = <T extends Element = HTMLElement>(sel: string) => gsap.utils.toArray<T>(sel);
