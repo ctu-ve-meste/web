@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { obtiznosti } from '../data/kviz';
+import { url } from '../lib/url';
+---
+<BaseLayout
+  title="Festivalový kvíz"
+  description="Kolik toho víte o festivalu Čtu ve městě? Vyzkoušejte kvíz a získejte titul."
+  noindex
+>
+  <section class="container section kviz" data-kviz>
+    <SectionHeading as="h1" label="KVÍZ" spines>Poznáte festival</SectionHeading>
+    <div class="kviz__box">
+      <script type="application/json" id="kviz-data" set:html={JSON.stringify(obtiznosti)}></script>
+
+      <div data-krok="vyber">
+        <p class="prose lead">Kolik toho víte o festivalu? Vyberte si obtížnost. Odpovědi se nikam neodesílají ani neukládají.</p>
+        <div class="kviz__volby">
+          {Object.entries(obtiznosti).map(([klic, o]) => (
+            <button class="btn" type="button" data-start={klic}>
+              {o.nazev}
+              <small>{o.popis}</small>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div data-krok="hra" hidden>
+        <p class="label label--accent" data-stav aria-live="polite"></p>
+        <h2 class="kviz__otazka" data-otazka tabindex="-1"></h2>
+        <div class="kviz__moznosti" data-moznosti></div>
+        <p class="kviz__vysvetleni" data-vysvetleni aria-live="polite" hidden></p>
+        <button class="btn" type="button" data-dalsi hidden>Další</button>
+      </div>
+
+      <div data-krok="vysledek" hidden>
+        <p class="label label--accent" data-skore></p>
+        <h2 class="kviz__titul" data-titul tabindex="-1"></h2>
+        <p class="prose" data-vyzva></p>
+        <p class="kviz__tlacitka">
+          <button class="btn" type="button" data-znovu>Hrát znovu</button>
+          <button class="btn btn--ghost" type="button" data-kopirovat>Zkopírovat výsledek</button>
+          <a class="btn btn--ghost" href={url('/akce/')}>Podívat se na akce</a>
+        </p>
+        <p class="muted" data-kopirovano aria-live="polite"></p>
+      </div>
+
+      <noscript><p class="muted">Kvíz potřebuje zapnutý JavaScript.</p></noscript>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .kviz__box { max-width: var(--max-w-text); }
+  .kviz__volby { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+  .kviz__volby .btn, .kviz__moznosti button { text-align: left; }
+  .kviz__volby small { display: block; font-weight: 400; margin-top: var(--space-1); }
+  .kviz__otazka { font-size: var(--fs-h3); margin: var(--space-2) 0 var(--space-4); }
+  .kviz__moznosti { display: grid; gap: var(--space-2); }
+  .kviz__moznosti button {
+    font: inherit; color: var(--fg); background: var(--gray-1); border: var(--border);
+    border-radius: var(--radius-card); padding: var(--space-3); cursor: pointer; text-align: left;
+  }
+  .kviz__moznosti button:hover:not(:disabled) { border-color: var(--accent); }
+  .kviz__moznosti button:focus-visible { outline: var(--focus); outline-offset: 2px; }
+  .kviz__moznosti button.spravne { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .kviz__moznosti button.spatne { border-color: var(--white); text-decoration: line-through; }
+  .kviz__vysvetleni { margin: var(--space-4) 0 var(--space-3); color: var(--text-muted); }
+  .kviz__titul { font-size: var(--fs-h2); line-height: var(--lh-head); margin: var(--space-2) 0 var(--space-3); }
+  .kviz__tlacitka { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+</style>
+
+<script>
+  type Otazka = { otazka: string; moznosti: string[]; vysvetleni: string };
+  type Obtiznost = { nazev: string; tituly: { od: number; titul: string }[]; otazky: Otazka[] };
+
+  const kviz = document.querySelector<HTMLElement>('[data-kviz]');
+  if (kviz) {
+    const data: Record<string, Obtiznost> = JSON.parse(document.getElementById('kviz-data')!.textContent!);
+    const q = <T extends HTMLElement>(s: string) => kviz.querySelector<T>(s)!;
+    const kroky = { vyber: q('[data-krok=vyber]'), hra: q('[data-krok=hra]'), vysledek: q('[data-krok=vysledek]') };
+    const ukaz = (k: keyof typeof kroky) => {
+      for (const [n, el] of Object.entries(kroky)) el.hidden = n !== k;
+    };
+    const zamichej = <T,>(a: T[]) => {
+      const b = [...a];
+      for (let i = b.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [b[i], b[j]] = [b[j], b[i]];
+      }
+      return b;
+    };
+
+    let o: Obtiznost, poradi: Otazka[], i = 0, body = 0, titul = '';
+    const dalsi = q<HTMLButtonElement>('[data-dalsi]');
+
+    const zobraz = () => {
+      const ot = poradi[i];
+      q('[data-stav]').textContent = `Otázka ${i + 1} z ${poradi.length}`;
+      const h = q('[data-otazka]');
+      h.textContent = ot.otazka;
+      const box = q('[data-moznosti]');
+      box.replaceChildren();
+      q('[data-vysvetleni]').hidden = true;
+      dalsi.hidden = true;
+      const spravna = ot.moznosti[0];
+      for (const m of zamichej(ot.moznosti)) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = m;
+        b.addEventListener('click', () => {
+          if (b.dataset.hotovo) return;
+          const tlacitka = [...box.querySelectorAll('button')];
+          tlacitka.forEach((t) => {
+            t.dataset.hotovo = '1';
+            t.disabled = true;
+            if (t.textContent === spravna) t.classList.add('spravne');
+          });
+          if (m === spravna) body++;
+          else b.classList.add('spatne');
+          const v = q('[data-vysvetleni]');
+          v.textContent = (m === spravna ? 'Správně. ' : `Správná odpověď: ${spravna}. `) + ot.vysvetleni;
+          v.hidden = false;
+          dalsi.textContent = i === poradi.length - 1 ? 'Zobrazit výsledek' : 'Další';
+          dalsi.hidden = false;
+          dalsi.focus();
+        });
+        box.append(b);
+      }
+      h.focus({ preventScroll: true });
+    };
+
+    const vysledek = () => {
+      titul = [...o.tituly].reverse().find((t) => body >= t.od)!.titul;
+      q('[data-skore]').textContent = `${o.nazev}: ${body} z ${poradi.length}`;
+      q('[data-titul]').textContent = titul;
+      q('[data-vyzva]').textContent =
+        body === poradi.length && o !== data.znalec
+          ? 'Čistý zásah. Troufnete si na Fajnšmekra?'
+          : 'Děkujeme, že čtete s námi. Hvězdami jsou čtenáři.';
+      q('[data-kopirovano]').textContent = '';
+      ukaz('vysledek');
+      q('[data-titul]').focus();
+    };
+
+    kviz.querySelectorAll<HTMLButtonElement>('[data-start]').forEach((b) =>
+      b.addEventListener('click', () => {
+        o = data[b.dataset.start!];
+        poradi = zamichej(o.otazky);
+        i = 0;
+        body = 0;
+        ukaz('hra');
+        zobraz();
+      }),
+    );
+    dalsi.addEventListener('click', () => (++i < poradi.length ? zobraz() : vysledek()));
+    q('[data-znovu]').addEventListener('click', () => ukaz('vyber'));
+    q('[data-kopirovat]').addEventListener('click', async () => {
+      const text = `Festivalový kvíz Čtu ve městě (${o.nazev}): ${body} z ${poradi.length}, titul „${titul}“. ${location.href}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        q('[data-kopirovano]').textContent = 'Zkopírováno, můžete vložit do příspěvku.';
+      } catch {
+        q('[data-kopirovano]').textContent = text;
+      }
+    });
+  }
+</script>
