@@ -24,6 +24,12 @@ export function zkontrolujObsah(): Promise<void> {
       if (!a.data.proKoho && (a.data.dateEnd ?? a.data.date) >= new Date(Date.UTC(dnes.getFullYear(), dnes.getMonth(), dnes.getDate()))) {
         chyby.push(`akce/${a.id}: nadcházející akce musí mít vyplněné proKoho (rubrika „Pro koho“)`);
       }
+      if (a.data.proDeti === true && a.data.proDospele) {
+        chyby.push(`akce/${a.id}: proDeti: true a proDospele: true se vylučují`);
+      }
+      if (a.data.proDeti === undefined && (a.data.dateEnd ?? a.data.date) >= new Date(Date.UTC(dnes.getFullYear(), dnes.getMonth(), dnes.getDate()))) {
+        chyby.push(`akce/${a.id}: nadcházející akce musí mít vyplněné proDeti (true/false)`);
+      }
       if (a.data.rocnik && a.data.date.getUTCFullYear() !== Number(a.data.rocnik.id)) {
         chyby.push(`akce/${a.id}: datum ${a.data.date.toISOString().slice(0, 10)} nesedí s ročníkem ${a.data.rocnik.id}`);
       }

@@ -3,11 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import EventCard from '../../components/EventCard.astro';
 import { getCollection } from 'astro:content';
-import { vsechnyAkce, rokAkce } from '../../lib/akce';
+import { vsechnyAkce, rokAkce, jeProDeti, jeZdarma } from '../../lib/akce';
 import { isoDatum } from '../../lib/datum';
-
-/** Akce pro děti: ne pro dospělé a v „Pro koho“ se mluví o dětech nebo rodinách. */
-const proDeti = (a: (typeof akce)[number]) => !a.data.proDospele && /dět|rodin|nejmenš|malé|školk|škol/i.test(`${a.data.proKoho ?? ''} ${a.data.title}`);
 
 const akce = await vsechnyAkce();
 const roky = [...new Set(akce.map(rokAkce))].sort((a, b) => b - a);
@@ -51,7 +48,7 @@ const mesta = (await getCollection('mesta'))
     <p class="prazdno" data-prazdno hidden>Tady se zatím nečetlo. <button type="button" class="btn btn--ghost" data-zrusit>Zrušit filtry</button></p>
     <ul class="grid" role="list">
       {akce.map((a) => (
-        <li data-rok={rokAkce(a)} data-typ={a.data.typ === 'festival' ? 'festival' : 'celorocni'} data-mesto={a.data.mesto.id} data-od={isoDatum(a.data.date)} data-do={isoDatum(a.data.dateEnd ?? a.data.date)} data-deti={proDeti(a) ? '1' : '0'} data-zdarma={a.data.vstupne ? '0' : '1'}>
+        <li data-rok={rokAkce(a)} data-typ={a.data.typ === 'festival' ? 'festival' : 'celorocni'} data-mesto={a.data.mesto.id} data-od={isoDatum(a.data.date)} data-do={isoDatum(a.data.dateEnd ?? a.data.date)} data-deti={jeProDeti(a) ? '1' : '0'} data-zdarma={jeZdarma(a) ? '1' : '0'}>
           <EventCard akce={a} headingLevel="h2" />
         </li>
       ))}
