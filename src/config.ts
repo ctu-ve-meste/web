@@ -16,6 +16,12 @@ export const config = {
   aktualniRocnik: 2027,
 
   /**
+   * Kafe&kniha v menu a patičce. Od 11. 12. 2026 skryto (v lednu 2027 se nekoná);
+   * stránka /kafe-a-kniha/ zůstává dostupná jen přímým odkazem. Až se Kafe&kniha vrátí, nastavte true.
+   */
+  kafeAKniha: false,
+
+  /**
    * Logo v záhlaví na desktopu: 'rozsirene' (čtu + opravdu čtenářský festival,
    * po scrollu se zmenší na „čtu“) nebo 'zakladni' (jen „čtu“). Na mobilu vždy „čtu“.
    * Obě varianty jsou k porovnání na /styleguide/.
@@ -87,7 +93,7 @@ export const paticka = [
       { href: '/program/', text: 'Program' },
       { href: '/akce/', text: 'Všechny akce' },
       { href: '/rocniky/', text: 'Ročníky' },
-      { href: '/kafe-a-kniha/', text: 'Kafe&kniha' },
+      { href: '/kafe-a-kniha/', text: 'Kafe&kniha', skryteBezKafe: true },
       { href: '/formaty/', text: 'Naše formáty' },
       { href: '/aplikace/', text: 'Aplikace' },
     ],

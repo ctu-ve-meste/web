@@ -53,7 +53,7 @@ export default defineConfig({
   ),
   integrations: [
     sitemap({
-      filter: (page) => !/\/(styleguide|newsletter\/odhlaseni|newsletter\/potvrzeni)\//.test(page),
+      filter: (page) => !/\/(styleguide|kafe-a-kniha|newsletter\/odhlaseni|newsletter\/potvrzeni)\//.test(page),
     }),
   ],
   build: {

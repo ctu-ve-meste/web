@@ -48,7 +48,7 @@ const isActive = (href: string) => !demo && current.startsWith(url(href));
         <p class="mobile-menu__dalsi">
           <a href={config.site.instagram} rel="noopener">Instagram</a>
           <a href={url('/newsletter/')}>Newsletter</a>
-          <a href={url('/kafe-a-kniha/')}>Kafe&kniha</a>
+          {config.kafeAKniha && <a href={url('/kafe-a-kniha/')}>Kafe&kniha</a>}
         </p>
       </nav>
     </div>
