@@ -6,6 +6,7 @@ import Gallery from '../../components/Gallery.astro';
 import { casAkce, jeMinula, vsechnyAkce, chronologicky, type Akce } from '../../lib/akce';
 import EventCard from '../../components/EventCard.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
+import Sdilet from '../../components/Sdilet.astro';
 import BookSpines from '../../components/BookSpines.astro';
 import { datumDlouze, rozsah, isoDatum, isoPraha } from '../../lib/datum';
 import { absUrl, url } from '../../lib/url';
@@ -95,6 +96,7 @@ const event = {
             : d.registrace.url && !minula && <a class="btn" href={d.registrace.url} rel="noopener">Registrovat se</a>
         )}
         {!minula && <p><a class="btn btn--ghost" href={url(`/akce/${akce.id}.ics`)} download>Přidat do kalendáře</a></p>}
+        <p><Sdilet titulek={d.title} odkaz={absUrl(`/akce/${akce.id}/`, Astro.site)} /></p>
       </aside>
 
       <div class="akce__text prose">

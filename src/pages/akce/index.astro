@@ -4,6 +4,10 @@ import SectionHeading from '../../components/SectionHeading.astro';
 import EventCard from '../../components/EventCard.astro';
 import { getCollection } from 'astro:content';
 import { vsechnyAkce, rokAkce } from '../../lib/akce';
+import { isoDatum } from '../../lib/datum';
+
+/** Akce pro děti: ne pro dospělé a v „Pro koho“ se mluví o dětech nebo rodinách. */
+const proDeti = (a: (typeof akce)[number]) => !a.data.proDospele && /dět|rodin|nejmenš|malé|školk|škol/i.test(`${a.data.proKoho ?? ''} ${a.data.title}`);
 
 const akce = await vsechnyAkce();
 const roky = [...new Set(akce.map(rokAkce))].sort((a, b) => b - a);
@@ -35,13 +39,19 @@ const mesta = (await getCollection('mesta'))
         <label><input type="radio" name="mesto" value="" checked /> Všechna</label>
         {mesta.map((m) => <label><input type="radio" name="mesto" value={m.id} /> {m.data.nazev}</label>)}
       </fieldset>
+      <fieldset>
+        <legend class="label">Výběr</legend>
+        <label><input type="checkbox" name="dnes" value="1" /> Dnes</label>
+        <label><input type="checkbox" name="deti" value="1" /> Pro děti</label>
+        <label><input type="checkbox" name="zdarma" value="1" /> Zdarma</label>
+      </fieldset>
     </form>
     <p class="muted" aria-live="polite" data-pocet>{akce.length} akcí</p>
 
     <p class="prazdno" data-prazdno hidden>Tady se zatím nečetlo. <button type="button" class="btn btn--ghost" data-zrusit>Zrušit filtry</button></p>
     <ul class="grid" role="list">
       {akce.map((a) => (
-        <li data-rok={rokAkce(a)} data-typ={a.data.typ === 'festival' ? 'festival' : 'celorocni'} data-mesto={a.data.mesto.id}>
+        <li data-rok={rokAkce(a)} data-typ={a.data.typ === 'festival' ? 'festival' : 'celorocni'} data-mesto={a.data.mesto.id} data-od={isoDatum(a.data.date)} data-do={isoDatum(a.data.dateEnd ?? a.data.date)} data-deti={proDeti(a) ? '1' : '0'} data-zdarma={a.data.vstupne ? '0' : '1'}>
           <EventCard akce={a} headingLevel="h2" />
         </li>
       ))}
@@ -60,9 +70,14 @@ const mesta = (await getCollection('mesta'))
     const rok = fd.get('rok');
     const typ = fd.get('typ');
     const mesto = fd.get('mesto');
+    const dnes = new Date();
+    const dnesIso = `${dnes.getFullYear()}-${String(dnes.getMonth() + 1).padStart(2, '0')}-${String(dnes.getDate()).padStart(2, '0')}`;
+    const fDnes = fd.get('dnes'), fDeti = fd.get('deti'), fZdarma = fd.get('zdarma');
     let n = 0;
     items.forEach((li) => {
-      const ok = (!rok || li.dataset.rok === rok) && (!typ || li.dataset.typ === typ) && (!mesto || li.dataset.mesto === mesto);
+      const ok = (!rok || li.dataset.rok === rok) && (!typ || li.dataset.typ === typ) && (!mesto || li.dataset.mesto === mesto)
+        && (!fDnes || (li.dataset.od! <= dnesIso && li.dataset.do! >= dnesIso))
+        && (!fDeti || li.dataset.deti === '1') && (!fZdarma || li.dataset.zdarma === '1');
       li.hidden = !ok;
       if (ok) n++;
     });
@@ -73,6 +88,7 @@ const mesta = (await getCollection('mesta'))
     if (rok) params.set('rok', String(rok));
     if (typ) params.set('typ', String(typ));
     if (mesto) params.set('mesto', String(mesto));
+    for (const k of ['dnes', 'deti', 'zdarma']) if (fd.get(k)) params.set(k, '1');
     history.replaceState(null, '', params.size ? `?${params}` : location.pathname);
   };
   if (form) {
@@ -82,9 +98,16 @@ const mesta = (await getCollection('mesta'))
       const input = v && form.querySelector<HTMLInputElement>(`input[name="${k}"][value="${CSS.escape(v)}"]`);
       if (input) input.checked = true;
     }
+    for (const k of ['dnes', 'deti', 'zdarma']) {
+      if (p.get(k) === '1') {
+        const c = form.querySelector<HTMLInputElement>(`input[name="${k}"]`);
+        if (c) c.checked = true;
+      }
+    }
     form.addEventListener('change', apply);
     document.querySelector('[data-zrusit]')?.addEventListener('click', () => {
       form.querySelectorAll<HTMLInputElement>('input[value=""]').forEach((i) => (i.checked = true));
+      form.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach((i) => (i.checked = false));
       apply();
     });
     apply();
