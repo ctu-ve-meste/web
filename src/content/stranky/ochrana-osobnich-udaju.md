@@ -29,6 +29,8 @@ Souhlas, který udělujete zaškrtnutím políčka ve formuláři (u newsletteru
 
 Údaje ukládáme v Google Workspace, který spolek používá (Google tabulky a e-mail). Jeho poskytovatel Google LLC může údaje zpracovávat i mimo EU na základě standardních smluvních doložek.
 
+Web je umístěn na službě GitHub Pages (GitHub, Inc., USA). Při načtení stránky zpracovává GitHub vaši IP adresu v provozních záznamech serveru, stejně jako každý poskytovatel hostingu.
+
 Ověření, že formulář vyplňuje člověk, zajišťuje Cloudflare, Inc. (USA), který údaje zpracovává jako samostatný správce. Více v [zásadách ochrany osobních údajů Cloudflare](https://www.cloudflare.com/privacypolicy/).
 
 ## Vaše práva
