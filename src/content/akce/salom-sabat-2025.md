@@ -4,6 +4,7 @@ date: 2025-06-13
 timeStart: "19:30"
 rocnik: null
 typ: celorocni
+proDeti: true
 mesto: frydek-mistek
 format: salom-sabat
 misto:

@@ -3,6 +3,7 @@ title: "Den čichání ke knihám"
 date: 2024-12-04
 rocnik: null
 typ: celorocni
+proDeti: true
 mesto: frydek-mistek
 format: den-cichani-ke-kniham
 misto:

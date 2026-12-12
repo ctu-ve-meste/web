@@ -4,6 +4,7 @@ date: 2024-09-05
 dateEnd: 2024-09-08
 rocnik: 2024
 typ: festival
+proDeti: true
 mesto: frydek-mistek
 misto:
   nazev: "celé město"

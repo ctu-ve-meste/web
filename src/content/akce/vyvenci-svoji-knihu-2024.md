@@ -3,6 +3,7 @@ title: "Vyvenči svoji knihu"
 date: 2024-09-06
 rocnik: 2024
 typ: festival
+proDeti: true
 mesto: frydek-mistek
 format: vyvencete-svoji-knihu
 misto:

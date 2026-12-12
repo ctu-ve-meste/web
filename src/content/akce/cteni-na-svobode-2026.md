@@ -5,6 +5,7 @@ timeStart: "10:00"
 timeEnd: "22:00"
 rocnik: 2026
 typ: festival
+proDeti: true
 mesto: frydek-mistek
 format: nocni-cteni-s-obyvackem
 misto:

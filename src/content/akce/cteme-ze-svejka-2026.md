@@ -4,6 +4,7 @@ date: 2026-06-20
 timeStart: "17:00"
 rocnik: null
 typ: celorocni
+proDeti: false
 mesto: frydek-mistek
 proDospele: true
 misto:

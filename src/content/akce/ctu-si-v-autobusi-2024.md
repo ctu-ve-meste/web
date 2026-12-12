@@ -4,6 +4,7 @@ date: 2024-09-05
 timeStart: "09:38"
 rocnik: 2024
 typ: festival
+proDeti: true
 mesto: frydek-mistek
 format: ctu-si-v-autobusi
 misto:
