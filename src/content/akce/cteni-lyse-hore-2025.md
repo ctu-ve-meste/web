@@ -3,6 +3,7 @@ title: "Čtení Lysé hoře"
 date: 2025-04-29
 rocnik: null
 typ: celorocni
+proDeti: true
 mesto: frydek-mistek
 format: cteni-lyse-hore
 misto:

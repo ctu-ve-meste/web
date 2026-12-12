@@ -22,5 +22,7 @@ jobs:
         run: npm run build
       - name: Kontrola interních odkazů
         run: npm run kontrola-odkazu
+      - name: Kontrola akce.json (Pro děti, Zdarma, kontrakt s aplikací)
+        run: npm run kontrola-akce-json
       - name: Kontrola přesměrování ze starého webu
         run: npm run kontrola-presmerovani

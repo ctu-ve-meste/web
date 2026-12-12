@@ -52,6 +52,11 @@ const akce = defineCollection({
         poznamka: z.string().optional(),
         /** Vstupné, pokud akce není zdarma (např. "symbolické 50 Kč"). */
         vstupne: z.string().optional(),
+        /**
+         * Akce je vhodná pro děti. Výslovně true/false; když chybí, je údaj neznámý
+         * (v filtru „Pro děti“ se akce neukáže). Povinné u nadcházejících akcí.
+         */
+        proDeti: z.boolean().optional(),
         /** Akce pro dospělé (smí se u ní zmínit pivní partner). */
         proDospele: z.boolean().default(false),
         zruseno: z.boolean().default(false),

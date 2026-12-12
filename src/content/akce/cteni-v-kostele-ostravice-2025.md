@@ -5,6 +5,7 @@ timeStart: "14:00"
 timeEnd: "16:00"
 rocnik: 2025
 typ: festival
+proDeti: true
 mesto: ostravice
 format: cteni-v-kostele
 misto:

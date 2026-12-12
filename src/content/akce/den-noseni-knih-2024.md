@@ -3,6 +3,7 @@ title: "Den nošení knih ve F≈M"
 date: 2024-09-05
 rocnik: 2024
 typ: festival
+proDeti: true
 mesto: frydek-mistek
 format: den-noseni-knih
 misto:

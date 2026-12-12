@@ -5,6 +5,7 @@ timeStart: "15:00"
 timeEnd: "17:00"
 rocnik: 2026
 typ: festival
+proDeti: true
 mesto: tisnov
 format: ctu-z-havla
 misto:

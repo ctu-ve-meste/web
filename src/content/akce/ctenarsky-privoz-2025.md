@@ -4,6 +4,7 @@ date: 2025-09-06
 timeStart: "10:00"
 rocnik: 2025
 typ: festival
+proDeti: true
 mesto: frydek-mistek
 format: ctenarsky-privoz
 misto:

@@ -5,6 +5,7 @@ timeStart: "10:00"
 timeEnd: "19:00"
 rocnik: 2024
 typ: festival
+proDeti: true
 mesto: frydek-mistek
 misto:
   nazev: "Park pod zámkem"

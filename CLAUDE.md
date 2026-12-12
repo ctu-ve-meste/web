@@ -60,6 +60,9 @@ npm run preview      # náhled hotového buildu
 2. Vyplňte frontmatter podle komentářů v šabloně. Povinné: `title`, `date`, `rocnik`, `typ`, `mesto`,
    `misto.nazev`, `proKoho`. Časy v uvozovkách: `"10:00"`.
    Akce je zdarma. Pokud se platí vstupné, doplňte `vstupne: "50 Kč"` (ukáže se místo „Zdarma“).
+   `proDeti: true|false` uveďte výslovně (u nadcházejících akcí je povinné). Chybějící `proDeti` = neznámé,
+   akce se v filtru „Pro děti“ (web i aplikace) neukáže. Údaje „Pro děti“ a „Zdarma“ si z webu bere aplikace
+   přes `/akce.json` (kontrakt: `docs/kontrakt/akce.sample.json`, kontrola `npm run kontrola-akce-json`).
 3. Pod frontmatter napište popis (dva odstavce). Rubriku „Pro koho“ nepište do textu, vypíše se sama z `proKoho`.
 4. Akce se sama objeví v Programu (pokud patří do aktuálního ročníku), v Akcích, v archivu ročníku,
    na stránce města i u formátu.

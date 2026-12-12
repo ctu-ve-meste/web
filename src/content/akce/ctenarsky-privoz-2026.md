@@ -5,6 +5,7 @@ timeStart: "10:00"
 timeEnd: "13:00"
 rocnik: 2026
 typ: festival
+proDeti: true
 mesto: frydek-mistek
 format: ctenarsky-privoz
 misto:

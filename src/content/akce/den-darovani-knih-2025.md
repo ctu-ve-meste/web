@@ -3,6 +3,7 @@ title: "Den darování knih"
 date: 2025-02-14
 rocnik: null
 typ: celorocni
+proDeti: true
 mesto: frydek-mistek
 format: den-darovani-knih
 misto:
