@@ -76,8 +76,9 @@ import { absUrl, url } from '../lib/url';
       </div>
 
       {config.appsScriptUrl && (
-        <div class="kviz__zebricek" data-zebricek-box hidden>
+        <div class="kviz__zebricek" data-zebricek-box aria-busy="true">
           <h2 class="kviz__zebricek-h">Žebříček Fajnšmekrů</h2>
+          <p class="kviz__nacita" data-zebricek-stav role="status"><span class="kviz__kolecko" aria-hidden="true"></span>Načítáme žebříček…</p>
           <ol data-zebricek></ol>
         </div>
       )}
@@ -119,7 +120,11 @@ import { absUrl, url } from '../lib/url';
   .kviz__zapis { margin-top: var(--space-5); padding-top: var(--space-4); border-top: var(--border); }
   .kviz__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .kviz__stav { min-height: 1.5em; font-family: var(--font-head); font-weight: 700; }
-  .kviz__zebricek { margin-top: var(--space-6); }
+  .kviz__zebricek { margin-top: var(--space-6); min-height: 8rem; }
+  .kviz__nacita { display: flex; align-items: center; gap: var(--space-2); color: var(--text-muted); }
+  .kviz__kolecko { width: 1.1rem; height: 1.1rem; border: 3px solid #2e2e2e; border-top-color: var(--accent); border-radius: 50%; animation: tocit 0.8s linear infinite; }
+  @keyframes tocit { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .kviz__kolecko { animation: none; border-top-color: var(--accent); } }
   .kviz__zebricek-h { font-size: var(--fs-h3); margin-bottom: var(--space-3); }
   .kviz__zebricek ol { padding-left: var(--space-4); }
   .kviz__zebricek :global(li) { padding: var(--space-1) 0; }
@@ -237,17 +242,27 @@ import { absUrl, url } from '../lib/url';
     dalsi.addEventListener('click', () => (++i < poradi.length ? zobraz() : vysledek()));
     const nactiZebricek = async () => {
       if (!urlAppu) return;
+      const box = q('[data-zebricek-box]');
+      const stav = q('[data-zebricek-stav]');
+      const ol = q('[data-zebricek]');
       try {
         const r = (await odeslat(urlAppu, { akce: 'kviz-zebricek' })) as { ok: boolean; zebricek?: { prezdivka: string; skore: number }[] };
-        if (!r.ok || !r.zebricek?.length) return;
-        const ol = q('[data-zebricek]');
-        ol.replaceChildren(...r.zebricek.map((z) => {
-          const li = document.createElement('li');
-          li.textContent = `${z.prezdivka}: ${z.skore} z 10`;
-          return li;
-        }));
-        q('[data-zebricek-box]').hidden = false;
-      } catch { /* žebříček je bonus, bez něj kvíz funguje */ }
+        if (!r.ok) throw new Error('chyba');
+        if (!r.zebricek?.length) {
+          stav.textContent = 'Zatím tu nikdo není. Buďte první, kdo dosáhne na Fajnšmekra.';
+        } else {
+          ol.replaceChildren(...r.zebricek.map((z) => {
+            const li = document.createElement('li');
+            li.textContent = `${z.prezdivka}: ${z.skore} z 10`;
+            return li;
+          }));
+          stav.hidden = true;
+        }
+      } catch {
+        box.hidden = true; // žebříček je bonus, bez něj kvíz funguje
+      } finally {
+        box.removeAttribute('aria-busy');
+      }
     };
     nactiZebricek();
     kviz.querySelector<HTMLFormElement>('[data-zapis]')?.addEventListener('submit', async (e) => {
@@ -266,8 +281,15 @@ import { absUrl, url } from '../lib/url';
           akce: 'kviz-skore', prezdivka, skore: body, obtiznost: klic, souhlas: fd.get('souhlas'),
           web: fd.get('web') ?? '', cas: Date.now() - zacatek, captcha: fd.get('cf-turnstile-response') ?? '',
         });
-        stav.textContent = r.ok ? 'Hotovo, žebříček se obnoví během pár minut.' : r.zprava ?? 'Něco se nepovedlo.';
+        stav.textContent = r.ok ? 'Hotovo, děkujeme. Žebříček se obnoví.' : r.zprava ?? 'Něco se nepovedlo.';
         if (!r.ok) btn.disabled = false;
+        else {
+          const sb = q('[data-zebricek-box]');
+          sb.hidden = false;
+          q('[data-zebricek-stav]').hidden = false;
+          q('[data-zebricek-stav]').lastChild!.textContent = 'Obnovujeme žebříček…';
+          await nactiZebricek();
+        }
       } catch {
         stav.textContent = 'Něco se nepovedlo, zkuste to prosím později.';
         btn.disabled = false;
