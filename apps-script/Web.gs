@@ -33,6 +33,8 @@ var LISTY = {
     nazev: 'Města',
     hlavicka: ['datum', 'jméno', 'město', 'email', 'telefon', 'odkud o nás víte', 'poznámka', 'souhlas'],
   },
+  /** Žebříček kvízu. Sloupec „skryto“: napište do něj cokoli (např. x) a řádek se z žebříčku ztratí. */
+  kviz: { nazev: 'Kvíz', hlavicka: ['datum', 'přezdívka', 'skóre', 'obtížnost', 'skryto'] },
 };
 
 var MIN_CAS_MS = 3000; // formulář vyplněný rychleji než za 3 s považujeme za robota
@@ -42,12 +44,15 @@ function DoWebPost(e) {
   try {
     var data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     // CAPTCHA (Turnstile): zapíná se vlastností skriptu TURNSTILE_SECRET, funkce jsou v Code.gs
+    // načtení žebříčku je jen čtení, CAPTCHA se u něj nepoužívá
+    if (data.akce === 'kviz-zebricek') return json_(zebricek_());
     if (typeof turnstileOn_ === 'function' && turnstileOn_() && !turnstileOk_(data.captcha)) {
       return json_({ ok: false, zprava: 'Nepodařilo se ověřit, že jste člověk. Zkuste to prosím znovu, nebo nám napište e-mailem.' });
     }
     switch (data.akce) {
       case 'kontakt': return json_(kontakt_(data));
       case 'mesto': return json_(mesto_(data));
+      case 'kviz-skore': return json_(kvizSkore_(data));
       default: return json_({ ok: false, zprava: 'Neznámá akce.' });
     }
   } catch (err) {
@@ -104,6 +109,58 @@ function mesto_(d) {
     name: 'Web Čtu ve městě',
   });
   return { ok: true };
+}
+
+/* ---------- žebříček kvízu (/kviz/, jen obtížnost Fajnšmekr) ---------- */
+
+var KVIZ_MIN_CAS_MS = 20000; // 10 otázek nejde poctivě zvládnout za méně než 20 s
+var KVIZ_ZAKAZANA = ['hitler', 'nazi', 'fuck', 'kurva', 'pica', 'pico', 'curak', 'kokot', 'debil', 'hovno', 'zmrd', 'cikan', 'negr'];
+
+/** Přezdívka bez diakritiky a mezer, jen pro kontrolu zakázaných slov. */
+function kvizPlochy_(t) {
+  return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function kvizSkore_(d) {
+  if (jeRobot_(d) || Number(d.cas) < KVIZ_MIN_CAS_MS) return { ok: true };
+  var prezdivka = String(d.prezdivka || '').replace(/\s+/g, ' ').trim();
+  var skore = Number(d.skore);
+  if (prezdivka.length < 2 || prezdivka.length > 20 || /[<>@\/\\]|https?:|www\./i.test(prezdivka)) {
+    return { ok: false, zprava: 'Přezdívka má mít 2 až 20 znaků, bez odkazů a e-mailů.' };
+  }
+  if (!d.souhlas) return { ok: false, zprava: 'Chybí souhlas se zveřejněním přezdívky.' };
+  if (d.obtiznost !== 'znalec' || !(skore >= 0 && skore <= 10) || skore % 1 !== 0) return { ok: false, zprava: 'Neplatný výsledek.' };
+  var plocha = kvizPlochy_(prezdivka);
+  for (var i = 0; i < KVIZ_ZAKAZANA.length; i++) {
+    if (plocha.indexOf(KVIZ_ZAKAZANA[i]) !== -1) return { ok: false, zprava: 'Tuhle přezdívku bohužel nemůžeme zveřejnit. Zkuste jinou.' };
+  }
+  if (!omezeni_('kviz:' + plocha, 2)) return { ok: false, zprava: 'Zkuste to prosím za chvíli.' };
+  if (!zapis_(LISTY.kviz, [new Date(), prezdivka, skore, 'Fajnšmekr', ''])) return { ok: false, zprava: CHYBA_ULOZENI };
+  CacheService.getScriptCache().remove('kviz-zebricek');
+  return { ok: true };
+}
+
+/** Top 20 (nejvyšší skóre, při shodě dřívější zápis). Výsledek se 5 minut drží v cache. */
+function zebricek_() {
+  var cache = CacheService.getScriptCache();
+  var hotovo = cache.get('kviz-zebricek');
+  if (hotovo) return JSON.parse(hotovo);
+  var vysledek = { ok: true, zebricek: [] };
+  try {
+    var sh = SpreadsheetApp.openById(TABULKY.FORMULARE).getSheetByName(LISTY.kviz.nazev);
+    if (sh && sh.getLastRow() > 1) {
+      var radky = sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues()
+        .filter(function (r) { return r[1] && String(r[4]).trim() === ''; })
+        .map(function (r) { return { prezdivka: String(r[1]), skore: Number(r[2]), datum: r[0] }; });
+      radky.sort(function (a, b) { return b.skore - a.skore || a.datum - b.datum; });
+      vysledek.zebricek = radky.slice(0, 20).map(function (r) { return { prezdivka: r.prezdivka, skore: r.skore }; });
+    }
+  } catch (err) {
+    console.error('Načtení žebříčku selhalo: ' + err);
+    return { ok: false, zprava: 'Žebříček se teď nepodařilo načíst.' };
+  }
+  cache.put('kviz-zebricek', JSON.stringify(vysledek), 300);
+  return vysledek;
 }
 
 /* ---------- pomocné funkce ---------- */

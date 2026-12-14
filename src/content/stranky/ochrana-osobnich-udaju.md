@@ -13,7 +13,8 @@ description: Jak spolek Čtu ve městě, z.s. zpracovává osobní údaje odběr
 - **Kontaktní formulář:** jméno (nepovinné), e-mail a text zprávy. Účelem je odpovědět vám. Pokud zvolíte téma, uložíme i to.
 - **Přihláška města:** jméno, město, e-mail, telefon (nepovinné), odkud o nás víte (nepovinné) a poznámka (nepovinné). Účelem je ozvat se vám ohledně festivalu ve vašem městě.
 
-- **Ochrana formulářů před roboty:** formuláře (newsletter, kontakt, přihláška města) chrání služba Cloudflare Turnstile. Při jejím spuštění se Cloudflare předá IP adresa a technické údaje o vašem prohlížeči a zařízení, aby poznal, že formulář nevyplňuje robot. My tyto údaje neukládáme a nepoužíváme je k ničemu jinému. Účelem je chránit formuláře a tabulky před spamem a zneužitím.
+- **Žebříček kvízu:** přezdívka, kterou si sami zvolíte, dosažené skóre a datum. Přezdívka se zveřejní v žebříčku na stránce kvízu, proto nepište celé jméno. Účelem je zábava kolem festivalového kvízu.
+- **Ochrana formulářů před roboty:** formuláře (newsletter, kontakt, přihláška města, žebříček kvízu) chrání služba Cloudflare Turnstile. Při jejím spuštění se Cloudflare předá IP adresa a technické údaje o vašem prohlížeči a zařízení, aby poznal, že formulář nevyplňuje robot. My tyto údaje neukládáme a nepoužíváme je k ničemu jinému. Účelem je chránit formuláře a tabulky před spamem a zneužitím.
 
 ## Právní základ
 
@@ -24,6 +25,7 @@ Souhlas, který udělujete zaškrtnutím políčka ve formuláři (u newsletteru
 - Newsletter: do odhlášení. Odhlásit se můžete odkazem v každém e-mailu nebo odpovědí „odhlásit“. Adresy, které přihlášení nepotvrdí, smažeme do 30 dnů. Po odhlášení si ponecháme jen adresu se stavem „odhlášen“, abychom vám omylem nepsali znovu. Napište nám a smažeme i ji. Zálohu seznamu odběratelů v tabulce uchováváme jen krátce (týdenní kopie).
 - Kontaktní formulář: po dobu nezbytnou k vyřízení zprávy, nejdéle 1 rok.
 - Přihláška města: po dobu jednání o spolupráci, nejdéle 2 roky od posledního kontaktu.
+- Žebříček kvízu: do konce ročníku 2027, nebo dokud nás nepožádáte o smazání přezdívky. Napište nám a smažeme ji.
 
 ## Kdo s údaji pracuje
 

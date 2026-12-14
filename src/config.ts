@@ -95,6 +95,7 @@ export const paticka = [
       { href: '/rocniky/', text: 'Ročníky' },
       { href: '/kafe-a-kniha/', text: 'Kafe&kniha', skryteBezKafe: true },
       { href: '/formaty/', text: 'Naše formáty' },
+      { href: '/kviz/', text: 'Kvíz' },
       { href: '/aplikace/', text: 'Aplikace' },
     ],
   },
