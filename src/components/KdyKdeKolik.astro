@@ -1,12 +1,13 @@
 ---
 /**
  * Blok „Kdy · Kde · Cena“ pro úvod a Program. Jen ověřená fakta:
- * termín bereme z ročníku, místo je domovské město festivalu, akce jsou zdarma.
- * TODO: doplnit další města 4. ročníku, až je tým oficiálně oznámí.
+ * termín bereme z ročníku, místa jsou města ročníku, akce jsou zdarma.
  */
+import { getEntry } from 'astro:content';
 import { aktualniRocnik } from '../lib/rocniky';
 import { rozsah } from '../lib/datum';
 const r = (await aktualniRocnik()).data;
+const mesta = (await Promise.all(r.mesta.map((m) => getEntry(m)))).filter((m) => !!m).map((m) => m!.data.nazev);
 ---
 <dl class="kkk" aria-label="Kdy, kde a cena">
   <div>
@@ -15,7 +16,7 @@ const r = (await aktualniRocnik()).data;
   </div>
   <div>
     <dt class="label">Kde</dt>
-    <dd>Frýdek-Místek</dd>
+    <dd>{mesta.length > 0 ? mesta.join(', ') : 'Frýdek-Místek'}</dd>
   </div>
   <div>
     <dt class="label">Cena</dt>
