@@ -3,7 +3,7 @@ title: Zásady ochrany osobních údajů aplikace
 description: Jak aplikace Knižní seznamka a deník zachází s údaji uživatelů.
 ---
 
-<p><strong>Poslední aktualizace:</strong> 11. prosince 2026</p>
+<p><strong>Poslední aktualizace:</strong> 16. prosince 2026</p>
 
 <p>Tyto zásady vysvětlují, jak spolek Čtu ve městě, z.s. („my“) shromažďuje, používá a chrání informace při používání mobilní aplikace Knižní seznamka a deník („Aplikace“).</p>
 
@@ -19,7 +19,7 @@ description: Jak aplikace Knižní seznamka a deník zachází s údaji uživate
 <li><strong>IP adresa:</strong> jen dočasně v operační paměti serveru kvůli ochraně proti přetížení a útokům (rate limiting). Do databáze ji neukládáme.</li>
 <li><strong>Vyhledávací dotazy:</strong> slouží jen k vyhledání knihy, do databáze se neukládají. Mohou se dočasně objevit v provozních záznamech serveru.</li>
 </ul>
-<p><strong>Co zůstává jen ve vašem telefonu:</strong> historie knižní seznamky (které knihy jste viděli a odmítli), nastavení vzhledu, večerní připomínka čtení (plánuje ji přímo telefon) vaše poloha a dočasná kopie programu akcí a poličky pro zobrazení bez připojení (uchovává se až 7 dní).</p>
+<p><strong>Co zůstává jen ve vašem telefonu:</strong> historie knižní seznamky (které knihy jste viděli a odmítli), nastavení vzhledu, večerní připomínka čtení (plánuje ji přímo telefon), informace, které návody v Aplikaci jste už viděli, vaše poloha a dočasná kopie programu akcí a poličky pro zobrazení bez připojení (uchovává se až 7 dní).</p>
 
 <h2>2. Jak údaje používáme</h2>
 <ul>
