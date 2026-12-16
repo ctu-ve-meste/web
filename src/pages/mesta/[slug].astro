@@ -5,6 +5,7 @@ import TextPanel from '../../components/TextPanel.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import EventCard from '../../components/EventCard.astro';
 import { vsechnyAkce } from '../../lib/akce';
+import { vsechnyRocniky } from '../../lib/rocniky';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -15,6 +16,7 @@ const { mesto } = Astro.props as { mesto: CollectionEntry<'mesta'> };
 const m = mesto.data;
 const { Content } = await render(mesto);
 const akce = (await vsechnyAkce()).filter((a) => a.data.mesto.id === mesto.id);
+const rocniky = (await vsechnyRocniky()).filter((r) => r.data.mesta.some((x) => x.id === mesto.id)).sort((a, b) => a.data.rok - b.data.rok);
 const LIMIT = 6;
 const sFotkou = akce.find((a) => a.data.cover);
 const fotka = sFotkou?.data.cover ? { src: sFotkou.data.cover, alt: sFotkou.data.coverAlt ?? '' } : undefined;
@@ -27,6 +29,9 @@ const posledni = akce.slice(0, LIMIT);
     <div class="prose">
       <p class="lead">{m.perex}</p>
       <Content />
+      {rocniky.length > 0 && (
+        <p><span class="label muted">Zapojení: </span>{rocniky.map((r, i) => <>{i > 0 && ', '}<a href={url(`/rocniky/${r.data.rok}/`)}>{r.data.cislo}. ročník ({r.data.rok})</a></>)}</p>
+      )}
       {m.partner && <p><span class="label muted">Místní partner: </span>{m.partner.url ? <a href={m.partner.url} rel="noopener">{m.partner.nazev}</a> : m.partner.nazev}</p>}
       {m.tym && <p><span class="label muted">Tým: </span>{m.tym}</p>}
       {m.kontakt && <p><span class="label muted">Kontakt: </span><a href={`mailto:${m.kontakt}`}>{m.kontakt}</a></p>}
