@@ -3,9 +3,9 @@ title: Podmínky použití aplikace
 description: Podmínky použití mobilní aplikace Knižní seznamka a deník.
 ---
 
-<p><strong>Poslední aktualizace:</strong> 11. prosince 2026</p>
+<p><strong>Poslední aktualizace:</strong> 16. prosince 2026</p>
 
-<p>Tyto Podmínky použití ("Podmínky") upravují váš přístup a používání mobilní aplikace Čtu ve městě ("Aplikace"), kterou provozuje spolek <strong>Čtu ve městě, z.s.</strong> Používáním Aplikace s těmito Podmínkami souhlasíte.</p>
+<p>Tyto Podmínky použití ("Podmínky") upravují váš přístup a používání mobilní aplikace Knižní seznamka a deník ("Aplikace"), kterou provozuje spolek <strong>Čtu ve městě, z.s.</strong> Používáním Aplikace s těmito Podmínkami souhlasíte.</p>
 
 Zpracování vašich osobních údajů v souvislosti s používáním Aplikace se řídí samostatnými [Zásadami ochrany osobních údajů](/aplikace/ochrana-soukromi/), které tvoří nedílnou součást těchto Podmínek.
 
@@ -32,8 +32,10 @@ Zpracování vašich osobních údajů v souvislosti s používáním Aplikace s
 <li>Záměrně přetěžovat náš server nebo API nadměrným počtem automatizovaných dotazů (tzv. scraping nebo DDoS).</li>
 <li>Pokoušet se obejít bezpečnostní prvky Aplikace nebo vydávat se za jiné zařízení (např. používat cizí Device ID).</li>
 <li>Zpětně analyzovat (reverse engineer) zdrojový kód Aplikace za účelem zneužití naší databáze.</li>
+<li>Vydávat se za jiného uživatele nebo zneužívat cizí kód pro přenos na jiný telefon.</li>
 <li>Zneužívat funkci hlášení chybějících knih k zadávání nepravdivých, urážlivých nebo jinak zneužívajících textových dotazů.</li>
 </ul>
+<p><strong>Kód pro přenos na jiný telefon</strong> nikomu nedávejte. Kdo ho zadá, převezme vaši poličku, čtenářskou sérii a historii čtení a ve vašem původním telefonu se přihlášení zneplatní. Za následky předání kódu jiné osobě neodpovídáme.</p>
 <p>Při porušení těchto pravidel si vyhrazujeme právo okamžitě a bez varování zablokovat přístup vašeho zařízení (Device ID) k našim serverům.</p>
 
 <h2>5. Změny a ukončení provozu</h2>
