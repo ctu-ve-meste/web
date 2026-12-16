@@ -103,7 +103,7 @@ Medailonky dobrovolníků na webu (stránka Kdo jsme?):
 - **Marcela**: „Čtení mě provází celý život. Prostě čtu, čtu, čtu a tak jsem.“ Má ráda přírodu, památky a nordic walking.
 - **Lucie**: „Čtu ve městě i doma.“ Věnuje se rámování obrazů v Brušperku.
 - **Veronika**: prodavačka. „Bez knih si nedovedu představit život.“
-- **Tobiáš**: student gymnázia, který rád čte, programuje a je členem studentské kapely.
+- **Tobiáš**: student gymnázia, který rád čte a programuje.
 - **Věra**: nejraději tráví volný čas s knihou a s knihomoly.
 
 Tým se schází v knihkupectví Kapitola, kde plánuje další akce.
