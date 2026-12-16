@@ -4,6 +4,7 @@ date: 2024-11-11
 timeStart: "19:18"
 rocnik: null
 typ: celorocni
+proDeti: false
 mesto: frydek-mistek
 format: dopisy-z-valky
 misto:

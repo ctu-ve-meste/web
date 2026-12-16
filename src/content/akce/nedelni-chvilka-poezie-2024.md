@@ -4,6 +4,7 @@ date: 2024-10-27
 timeStart: "11:17"
 rocnik: null
 typ: celorocni
+proDeti: true
 mesto: frydek-mistek
 format: nedelni-chvilka-poezie
 misto:

@@ -3,6 +3,7 @@ title: "Vánoční dárky"
 date: 2024-12-16
 rocnik: null
 typ: celorocni
+proDeti: true
 mesto: frydek-mistek
 format: vanocni-darky
 misto:

@@ -4,6 +4,7 @@ date: 2025-09-05
 timeStart: "20:00"
 rocnik: 2025
 typ: festival
+proDeti: true
 mesto: frydek-mistek
 format: nocni-cteni-s-obyvackem
 misto:

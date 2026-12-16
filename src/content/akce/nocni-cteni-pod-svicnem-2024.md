@@ -4,6 +4,7 @@ date: 2024-09-06
 timeStart: "20:00"
 rocnik: 2024
 typ: festival
+proDeti: true
 format: nocni-cteni-s-obyvackem
 mesto: frydek-mistek
 misto:

@@ -4,6 +4,7 @@ date: 2025-09-04
 dateEnd: 2025-09-07
 rocnik: 2025
 typ: festival
+proDeti: true
 mesto: frydek-mistek
 format: ctiout-zona
 misto:

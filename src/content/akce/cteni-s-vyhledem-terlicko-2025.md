@@ -5,6 +5,7 @@ timeStart: "17:00"
 timeEnd: "18:00"
 rocnik: 2025
 typ: festival
+proDeti: true
 mesto: terlicko
 format: cteni-s-vyhledem
 misto:

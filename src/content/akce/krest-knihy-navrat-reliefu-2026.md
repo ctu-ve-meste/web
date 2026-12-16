@@ -4,6 +4,7 @@ date: 2026-09-05
 timeStart: "19:00"
 rocnik: 2026
 typ: festival
+proDeti: false
 mesto: frydek-mistek
 format: krest-knihy-navrat-reliefu
 misto:
