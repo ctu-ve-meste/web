@@ -73,8 +73,13 @@ export const config = {
     | { typ: 'cloudflare'; token: string },
 } as const;
 
-/** Hlavní navigace (max. 6 položek + tlačítko Podpořte nás). */
-export const navigace = [
+/** Od kdy je kvíz vidět v menu a v patičce (datum v Praze). Web se každé ráno sestavuje znovu, takže se odkaz objeví sám. */
+export const kvizOd = '2027-01-01';
+const dnesPraha = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Prague' }).format(new Date());
+export const kvizViditelny = dnesPraha >= kvizOd;
+
+/** Hlavní navigace (max. 7 položek + tlačítko Podpořte nás; Kvíz se přidá sám od data `kvizOd`). */
+const navigaceZaklad = [
   { href: '/program/', text: 'Program' },
   { href: '/akce/', text: 'Akce' },
   { href: '/mesta/', text: 'Města' },
@@ -82,6 +87,10 @@ export const navigace = [
   { href: '/kdo-jsme/', text: 'O nás' },
   { href: '/kontakt/', text: 'Kontakt' },
 ] as const;
+
+export const navigace = kvizViditelny
+  ? [...navigaceZaklad.slice(0, 2), { href: '/kviz/', text: 'Kvíz' } as const, ...navigaceZaklad.slice(2)]
+  : [...navigaceZaklad];
 
 export const navigaceTlacitko = { href: '/podporte-nas/', text: 'Podpořte nás' } as const;
 
@@ -95,7 +104,7 @@ export const paticka = [
       { href: '/rocniky/', text: 'Ročníky' },
       { href: '/kafe-a-kniha/', text: 'Kafe&kniha', skryteBezKafe: true },
       { href: '/formaty/', text: 'Naše formáty' },
-      { href: '/kviz/', text: 'Kvíz' },
+      { href: '/kviz/', text: 'Kvíz', skryteBezKvizu: true },
       { href: '/aplikace/', text: 'Aplikace' },
     ],
   },
