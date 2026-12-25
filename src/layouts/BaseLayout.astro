@@ -16,12 +16,14 @@ interface Props {
   /** Popis obrázku pro sdílení. */
   imageAlt?: string;
   noindex?: boolean;
+  /** Bez záhlaví a patičky (stránka s odkazy z profilů). */
+  bezMenu?: boolean;
   /** Barva akcentu stránky (archiv ročníku používá barvu svého ročníku). */
   accent?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description = config.popis, image, imageAlt, noindex = false, accent, jsonLd } = Astro.props;
+const { title, description = config.popis, image, imageAlt, noindex = false, bezMenu = false, accent, jsonLd } = Astro.props;
 await zkontrolujObsah();
 const rocnik = await aktualniRocnik();
 const accentColor = accent ?? rocnik.data.barva;
@@ -78,11 +80,11 @@ const ld = [organization, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd
   </head>
   <body>
     <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
-    <Header />
+    {!bezMenu && <Header />}
     <main id="obsah" style={accent ? `--accent: ${accentColor}` : undefined}>
       <slot />
     </main>
-    <Footer />
+    {!bezMenu && <Footer />}
     <script>
       import '../scripts/animace';
     </script>
