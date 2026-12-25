@@ -1,0 +1,76 @@
+---
+/**
+ * Stránka s odkazy pro bio na Instagramu a Facebooku (stará adresa /linktree ze Google Sites).
+ * Odkazy se upravují v poli `odkazy` níže.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Logo from '../components/Logo.astro';
+import { config } from '../config';
+import { url } from '../lib/url';
+
+const termin = '2.–5. 9. 2027';
+const odkazy = [
+  { text: 'Aplikace v Google Play', popis: 'Knižní seznamka a deník', href: config.site.aplikace, externi: true },
+  { text: `4. ročník festivalu, ${termin}`, popis: 'Program a novinky', href: url('/program/') },
+  { text: 'Města festivalu', popis: 'Kde se čte', href: url('/mesta/') },
+  { text: 'Přidejte se', popis: 'Vaše město, knihovna nebo kavárna', href: url('/pridejte-se/') },
+  { text: 'Newsletter', popis: 'Novinky jednou za měsíc', href: url('/newsletter/') },
+  { text: 'Podpořte nás', popis: 'Dary a festivalové věci', href: url('/podporte-nas/') },
+  { text: 'Facebook', popis: 'Čtu ve městě na Facebooku', href: config.site.facebook, externi: true },
+];
+---
+<BaseLayout
+  title="Odkazy"
+  description={`Čtu ve městě: aplikace, 4. ročník (${termin}), města, newsletter a další odkazy na jednom místě.`}
+  bezMenu
+>
+  <section class="odkazy">
+    <a href={url('/')} class="odkazy__logo" aria-label="Čtu ve městě, úvodní stránka">
+      <Logo varianta="rozsirene" />
+    </a>
+    <h1 class="odkazy__nadpis">Sedni si, čti, buď vidět.</h1>
+    <ul class="odkazy__seznam">
+      {odkazy.map((o) => (
+        <li>
+          <a class="odkaz" href={o.href} {...(o.externi ? { rel: 'noopener' } : {})}>
+            <span class="odkaz__text">{o.text}</span>
+            <span class="odkaz__popis">{o.popis}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="odkazy__web"><a href={url('/')}>ctuvemeste.cz</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .odkazy {
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: var(--space-5) var(--gutter) var(--space-6);
+    text-align: center;
+  }
+  .odkazy__logo { display: block; width: min(16rem, 70%); margin: 0 auto var(--space-4); }
+  .odkazy__nadpis {
+    font-family: var(--font-head);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-head);
+    margin: 0 0 var(--space-5);
+  }
+  .odkazy__seznam { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+  .odkaz {
+    display: block;
+    padding: var(--space-3) var(--space-4);
+    border: var(--border);
+    border-radius: var(--radius-card);
+    background: var(--gray-1);
+    color: var(--fg);
+    text-decoration: none;
+    transition: background 0.15s var(--ease), color 0.15s var(--ease);
+  }
+  .odkaz:hover, .odkaz:focus-visible { background: var(--accent); color: var(--on-accent); }
+  .odkaz__text { display: block; font-family: var(--font-head); font-weight: 700; font-size: 1.125rem; }
+  .odkaz__popis { display: block; font-size: var(--fs-small); color: var(--text-muted); margin-top: var(--space-1); }
+  .odkaz:hover .odkaz__popis, .odkaz:focus-visible .odkaz__popis { color: var(--on-accent); }
+  .odkazy__web { margin-top: var(--space-5); font-size: var(--fs-small); }
+</style>
