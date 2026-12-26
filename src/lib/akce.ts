@@ -34,3 +34,13 @@ export function jeMinula(a: Akce, ted = new Date()): boolean {
   const dnes = Date.UTC(ted.getFullYear(), ted.getMonth(), ted.getDate());
   return (a.data.dateEnd ?? a.data.date).getTime() < dnes;
 }
+
+/** Filtr „Pro děti“: jen akce, u které to tým výslovně uvedl (`proDeti: true`) a která není pro dospělé. */
+export function jeProDeti(a: Akce): boolean {
+  return a.data.proDeti === true && !a.data.proDospele;
+}
+
+/** Filtr „Zdarma“: akce bez uvedeného vstupného je zdarma (pravidlo webu). */
+export function jeZdarma(a: Akce): boolean {
+  return !a.data.vstupne;
+}

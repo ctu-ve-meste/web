@@ -3,6 +3,7 @@ title: "Vyvenčete svoji knihu"
 date: 2025-09-05
 rocnik: 2025
 typ: festival
+proDeti: true
 mesto: frydek-mistek
 format: vyvencete-svoji-knihu
 misto:

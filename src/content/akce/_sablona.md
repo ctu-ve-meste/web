@@ -21,6 +21,8 @@ proKoho: "Pro menší, větší, starší, zvědavé, romantiky i introverty."
 #   kapacita: omezená
 #   vyprodano: false
 # poznamka: Čas se může měnit podle počasí.
+proDeti: false              # povinné u nadcházejících akcí: true = vhodné pro děti (filtr „Pro děti“ i v aplikaci)
+# vstupne: "50 Kč"          # jen když se platí; bez něj je akce zdarma (filtr „Zdarma“)
 # proDospele: true           # jen u akcí bez dětí (smí se zmínit pivní partner)
 # cover: ../../assets/fotky/2027/2027-frydek-mistek-nazev-akce-01.webp
 # coverAlt: Popis fotky pro nevidomé

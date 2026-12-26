@@ -4,6 +4,7 @@ date: 2025-01-06
 dateEnd: 2025-01-19
 rocnik: null
 typ: celorocni
+proDeti: true
 mesto: frydek-mistek
 format: knihkupectvi-snu
 misto:

@@ -5,6 +5,7 @@ timeStart: "13:00"
 timeEnd: "15:00"
 rocnik: 2024
 typ: festival
+proDeti: true
 mesto: frydek-mistek
 format: kafe-a-kniha
 misto:

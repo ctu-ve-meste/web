@@ -3,6 +3,7 @@ title: "Den nošení knih ve F-M"
 date: 2025-09-04
 rocnik: 2025
 typ: festival
+proDeti: true
 mesto: frydek-mistek
 format: den-noseni-knih
 misto:
