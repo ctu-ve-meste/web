@@ -88,11 +88,11 @@ const event = {
             {d.misto.mapa && <><br /><a href={d.misto.mapa} rel="noopener">Ukázat na mapě</a></>}
           </dd>
           <dt class="label">Vstup</dt>
-          <dd>{d.vstupne ?? 'Zdarma'}{d.registrace && ' · nutná registrace'}</dd>
+          <dd>{d.vstupne ?? 'Zdarma'}{d.registrace && !(d.registrace.vyprodano && !minula) && ' · nutná registrace'}</dd>
         </dl>
         {d.registrace && (
           d.registrace.vyprodano
-            ? !minula && <p class="akce__flag label">Vyprodáno</p>
+            ? !minula && <p>Kapacita je zaplněná, registrace je uzavřená.</p>
             : d.registrace.url && !minula && <a class="btn" href={d.registrace.url} rel="noopener">Registrovat se</a>
         )}
         {!minula && <p><a class="btn btn--ghost" href={url(`/akce/${akce.id}.ics`)} download>Přidat do kalendáře</a></p>}

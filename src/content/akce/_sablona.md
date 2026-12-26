@@ -19,7 +19,7 @@ proKoho: "Pro menší, větší, starší, zvědavé, romantiky i introverty."
 # registrace:                # jen u akcí s omezenou kapacitou
 #   url: https://forms.gle/…
 #   kapacita: omezená
-#   vyprodano: false
+#   vyprodano: false      # true = štítek „Zaplněná kapacita“ (jen u nadcházejících akcí)
 # poznamka: Čas se může měnit podle počasí.
 proDeti: false              # povinné u nadcházejících akcí: true = vhodné pro děti (filtr „Pro děti“ i v aplikaci)
 # vstupne: "50 Kč"          # jen když se platí; bez něj je akce zdarma (filtr „Zdarma“)
