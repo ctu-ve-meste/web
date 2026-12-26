@@ -39,7 +39,7 @@ const stitek = d.typ === 'festival' && rocnik ? `${rocnik.data.cislo}. ročník`
       <span>{kdy}{casAkce(akce) && `, ${casAkce(akce)}`}</span><br />
       <span class="muted">{kde}</span>
     </p>
-    {d.registrace?.vyprodano && !jeMinula(akce) && <p class="event-card__flag label">Vyprodáno</p>}
+    {d.registrace?.vyprodano && !jeMinula(akce) && <p class="event-card__flag label">Zaplněná kapacita</p>}
   </div>
 </article>
 

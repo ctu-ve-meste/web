@@ -13,6 +13,7 @@ misto:
 proKoho: "pro větší, starší, zvědavé, romantiky a patrioty Frýdku-Místku."
 registrace:
   kapacita: omezená
+  vyprodano: true
 cover: ../../assets/fotky/2026/2026-frydek-mistek-cteni-v-papucich-01.webp
 coverAlt: "Čtenářky a čtenáři v křeslech ve světlém salonku vily"
 galerie:

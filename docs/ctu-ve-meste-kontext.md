@@ -210,7 +210,7 @@ Pozor: stránka programu na webu neuvádí rok a má u některých akcí chybná
 - Kde: Vila Jaro Čermáka, Místek (soukromý obytný dům s rekonstruovanými interiéry a dobovým nábytkem, běžně nepřístupný)
 - Co: společné čtení ve vile místeckého architekta a stavitele Jaro Čermáka. Omezená kapacita, jen pro registrované. „Pozor, účast je možná pouze s knihou a papučemi!“ Akce se konala k uctění památky frýdecko-místecké advokátky JUDr. Marie Bordovské.
 - Pro koho: „pro větší, starší, zvědavé, romantiky a patrioty Frýdku-Místku.“
-- Poznámka: kapacita se naplnila ještě před začátkem festivalu (akce nebyla placená, neříkat „vyprodáno“).
+- Poznámka: kapacita se naplnila ještě před začátkem festivalu (akce nebyla placená, neříkat „vyprodáno“; na webu štítek „Zaplněná kapacita“).
 
 **Kafe&kniha**
 - Kdy: neděle 6. 9. 2026, 14:00–16:00
