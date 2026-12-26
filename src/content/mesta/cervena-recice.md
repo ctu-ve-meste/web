@@ -7,4 +7,4 @@ partner:
   nazev: Knihovna Červená Řečice
 ---
 
-Knihovna se přidá v rámci své otevírací doby. Čtenáři se usadí buď na zahradě u knihovny, nebo na odpočinkové zóně před knihovnou u parkoviště. Přesný průběh ještě upřesňujeme, program doplníme, jakmile bude jasný.
+Knihovna se přidá v rámci své otevírací doby. Čtenáři se usadí buď na zahradě u knihovny, nebo na odpočinkové zóně před knihovnou u parkoviště. Přesný průběh upřesní knihovna, program doplníme, jakmile bude jasný.

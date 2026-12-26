@@ -93,7 +93,7 @@ IČ: 22293752
 Klíčové osoby:
 
 - **Jan Becher**: koordinátor festivalu, iniciátor, provozovatel nezávislého knihkupectví Kapitola
-- **Marek Vlček**: spoluiniciátor, branding designér, správa webu a značky, autor vizuální identity (www.marekvlcek.cz)
+- **Marek Vlček**: spoluiniciátor, branding designér, správce značky, autor vizuální identity (www.marekvlcek.cz)
 
 Tým podle pitche 2027: **15 stálých dobrovolníků**. „Žádná agentura, žádní zaměstnanci. Knihkupec, designér, učitelky, studenti, podnikatelky, penzisti, matky v domácnosti, právníci, lékaři — lidi z města, kteří festival staví po večerech a o víkendech. Vozíme židle, pečeme buchty, veslujeme na přívozu.“
 
@@ -210,7 +210,7 @@ Pozor: stránka programu na webu neuvádí rok a má u některých akcí chybná
 - Kde: Vila Jaro Čermáka, Místek (soukromý obytný dům s rekonstruovanými interiéry a dobovým nábytkem, běžně nepřístupný)
 - Co: společné čtení ve vile místeckého architekta a stavitele Jaro Čermáka. Omezená kapacita, jen pro registrované. „Pozor, účast je možná pouze s knihou a papučemi!“ Akce se konala k uctění památky frýdecko-místecké advokátky JUDr. Marie Bordovské.
 - Pro koho: „pro větší, starší, zvědavé, romantiky a patrioty Frýdku-Místku.“
-- Poznámka: kapacita byla vyprodaná ještě před začátkem festivalu.
+- Poznámka: kapacita se naplnila ještě před začátkem festivalu (akce nebyla placená, neříkat „vyprodáno“).
 
 **Kafe&kniha**
 - Kdy: neděle 6. 9. 2026, 14:00–16:00
@@ -399,7 +399,7 @@ Odvozeno z webu a pitche. Obsah Instagramu a Facebooku se nepodařilo načíst, 
 - Facebook stránka: https://www.facebook.com/ctuvemeste/ (web odkazuje také na https://www.facebook.com/profile.php?id=61563963700410)
 - Facebook skupina: https://www.facebook.com/groups/1564955134087653
 - Aplikace: https://play.google.com/store/apps/details?id=cz.ctuvemeste.app
-- Kontaktní osoby: Jan Becher (koordinátor festivalu), Marek Vlček (web a značka)
+- Kontaktní osoby: Jan Becher (koordinátor festivalu), Marek Vlček (značka), Tobiáš Otta (web)
 - Návrhy a nápady lze poslat formulářem na stránce https://www.ctuvemeste.cz/kontakty
 
 ## 18. Mediální ohlasy
