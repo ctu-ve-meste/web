@@ -3,7 +3,7 @@
  * Nadpis sekce jako v pitchi: malý štítek verzálkami nad úderným nadpisem
  * zakončeným tečkou v barvě akcentu.
  * <SectionHeading label="CO TO JE">Hvězdy jsou čtenáři</SectionHeading>
- * (tečku na konci nepište, doplní se sama)
+ * (tečku na konci nepište, doplní se sama; pro otázku použijte `otaznik`)
  */
 import BookSpines from './BookSpines.astro';
 interface Props {
@@ -11,8 +11,10 @@ interface Props {
   as?: 'h1' | 'h2' | 'h3';
   spines?: boolean;
   id?: string;
+  /** Místo tečky zakončí nadpis otazníkem. */
+  otaznik?: boolean;
 }
-const { label, as: Tag = 'h2', spines = false, id } = Astro.props;
+const { label, as: Tag = 'h2', spines = false, id, otaznik = false } = Astro.props;
 ---
 <div class="section-heading">
   {label && (
@@ -20,7 +22,7 @@ const { label, as: Tag = 'h2', spines = false, id } = Astro.props;
       {label}{spines && <BookSpines varianta="doplnek" />}
     </p>
   )}
-  <Tag id={id} class="section-heading__title"><slot /><span class="dot" aria-hidden="true">.</span></Tag>
+  <Tag id={id} class="section-heading__title"><slot />{otaznik ? <span class="dot">?</span> : <span class="dot" aria-hidden="true">.</span>}</Tag>
 </div>
 
 <style>
