@@ -11,7 +11,7 @@ import { absUrl, url } from '../lib/url';
   description="Kolik toho víte o festivalu Čtu ve městě? Vyzkoušejte kvíz a získejte titul."
 >
   <section class="container section kviz" data-kviz data-url={config.appsScriptUrl} data-adresa={absUrl('/kviz/', Astro.site)}>
-    <SectionHeading as="h1" label="KVÍZ" spines>Poznáte festival</SectionHeading>
+    <SectionHeading as="h1" label="KVÍZ" spines otaznik>Poznáte festival</SectionHeading>
     <div class="kviz__box">
       <script type="application/json" id="kviz-data" set:html={JSON.stringify(obtiznosti)}></script>
 
